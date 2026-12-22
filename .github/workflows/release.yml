@@ -1,5 +1,6 @@
 # A tag v1.2.3 makes a release: PyPI, npmjs.com, crates.io and a GitHub Release with the Python wheel.
-# "Run workflow" builds and checks the same packages and publishes nothing.
+# A push that changes this file or a package's manifest, and "Run workflow", rehearse it: they build the same packages and
+# publish nothing.
 #
 # The registries trust this file by its name and the job's environment (trusted publishing): there is no token to keep.
 # Do not rename this file or the environments `pypi`, `npm` and `crates`.
@@ -12,6 +13,8 @@ name: release
 on:
   push:
     tags: ["v*"]
+    branches: ["**"]
+    paths: [.github/workflows/release.yml, typescript/*/package.json, python/pyproject.toml, rust/Cargo.toml] # not read for a tag
   workflow_dispatch:
 
 permissions:
@@ -22,6 +25,7 @@ concurrency:
 
 jobs:
   check:
+    if: github.ref_type == 'tag' || github.event_name == 'workflow_dispatch' # a branch has its own ci run
     uses: ./.github/workflows/ci.yml
 
   build:
@@ -48,7 +52,7 @@ jobs:
 
   pypi:
     needs: [check, build]
-    if: github.event_name == 'push'
+    if: github.event_name == 'push' && github.ref_type == 'tag'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment: pypi
@@ -62,7 +66,7 @@ jobs:
 
   npm:
     needs: [check, build]
-    if: github.event_name == 'push' && vars.PUBLISH_NPM == 'true'
+    if: github.event_name == 'push' && github.ref_type == 'tag' && vars.PUBLISH_NPM == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment: npm
@@ -83,7 +87,7 @@ jobs:
 
   crates:
     needs: [check, build]
-    if: github.event_name == 'push' && vars.PUBLISH_CRATES == 'true'
+    if: github.event_name == 'push' && github.ref_type == 'tag' && vars.PUBLISH_CRATES == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     environment: crates
@@ -103,7 +107,7 @@ jobs:
   github:
     needs: [pypi, npm, crates]
     # A skipped registry does not hold the release back; a failed one does.
-    if: ${{ !cancelled() && github.event_name == 'push' && needs.pypi.result == 'success' && needs.npm.result != 'failure' && needs.crates.result != 'failure' }}
+    if: ${{ !cancelled() && github.event_name == 'push' && github.ref_type == 'tag' && needs.pypi.result == 'success' && needs.npm.result != 'failure' && needs.crates.result != 'failure' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

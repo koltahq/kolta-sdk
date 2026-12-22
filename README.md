@@ -165,7 +165,8 @@ here. The tests fail when a language no longer matches the schemas.
 2. Push the tag `v0.2.0`. The [release workflow](.github/workflows/release.yml) runs every check, publishes, and makes the
    GitHub Release with the Python wheel.
 
-"Run workflow" on the release workflow is a rehearsal: it builds the packages and publishes nothing.
+A push that changes the release workflow or a package's manifest rehearses the release: it builds the packages and publishes
+nothing. So does "Run workflow".
 
 No registry token is stored. Each registry trusts `release.yml` and one environment: `pypi` on PyPI, `npm` on npmjs.com,
 `crates` on crates.io. npmjs.com and crates.io accept that setting only for a package that exists, so a person publishes the

@@ -1,0 +1,14 @@
+{
+  "protocol": "kolta.bot/v1",
+  "bot": {
+    "id": "echo",
+    "version": "0.1.0"
+  },
+  "listing": {
+    "name": "Echo",
+    "role": "Bot mẫu",
+    "category": "sample",
+    "tagline": "Nhắc lại điều bạn nói",
+    "description": "Bot nhỏ nhất có thể: chỉ trò chuyện, không hành động, không lịch."
+  }
+}

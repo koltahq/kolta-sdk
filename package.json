@@ -1,0 +1,20 @@
+{
+  "name": "kolta-sdk-workspace",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.11.0",
+  "engines": { "node": ">=24.7" },
+  "scripts": {
+    "build": "pnpm --recursive run build",
+    "test": "pnpm --recursive --workspace-concurrency=1 run test",
+    "types:check": "pnpm --recursive run types:check",
+    "lint": "oxlint"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "oxlint": "^1.76.0",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.10"
+  }
+}

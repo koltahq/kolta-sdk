@@ -1,0 +1,63 @@
+{
+  "callRequest": {
+    "connection": "calendar",
+    "tool": "create_event",
+    "arguments": {
+      "title": "Họp với An",
+      "start": "2026-12-03T07:00:00Z",
+      "attendees": [
+        "an@example.com"
+      ]
+    },
+    "idempotency_key": "event-an-2026-12-03",
+    "note": "An rảnh sáng thứ Năm."
+  },
+  "done": {
+    "status": "done",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Đã tạo sự kiện \"Họp với An\"."
+        }
+      ],
+      "structuredContent": {
+        "id": "ev_1",
+        "htmlLink": "https://calendar.google.com/calendar/event?eid=ZXZfMQ"
+      }
+    }
+  },
+  "failed": {
+    "status": "failed",
+    "error": "Google Calendar không trả lời",
+    "outcome": "unknown"
+  },
+  "failedUpstream": {
+    "status": "failed",
+    "error": "upstream_error",
+    "detail": "tools/call answered HTTP 500",
+    "outcome": "unknown"
+  },
+  "failedToolError": {
+    "status": "failed",
+    "error": "tool_error",
+    "outcome": "sent",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Giờ này đã có lịch khác."
+        }
+      ],
+      "isError": true
+    }
+  },
+  "pendingApproval": {
+    "status": "pending_approval",
+    "action_id": "act_01JE7QH5J7L9N1Q3S5U7W9Y1A3"
+  },
+  "denied": {
+    "status": "denied",
+    "reason": "unknown_action"
+  }
+}

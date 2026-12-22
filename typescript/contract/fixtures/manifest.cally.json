@@ -1,0 +1,917 @@
+{
+  "protocol": "kolta.bot/v1",
+  "bot": {
+    "id": "cally",
+    "version": "1.2.0"
+  },
+  "listing": {
+    "name": "Cally",
+    "role": {
+      "vi": "Trợ lý lịch",
+      "en": "Calendar assistant"
+    },
+    "category": "productivity",
+    "tagline": {
+      "vi": "Xếp lịch họp giúp bạn, khỏi nhắn qua nhắn lại",
+      "en": "Books your meetings without the back-and-forth"
+    },
+    "description": {
+      "vi": "Cally đọc lịch của bạn, tìm giờ trống hợp với mọi người, soạn và gửi lời mời, và cho bạn biết hôm nay có gì khi bạn hỏi. Việc gì gửi đi dưới tên bạn, Cally hỏi bạn trước, trừ khi bạn cho phép.",
+      "en": "Cally reads your calendar, finds times that suit everyone, drafts and sends invites, and tells you what's on when you ask. Anything sent in your name waits for your approval unless you allow it."
+    },
+    "avatar": {
+      "emoji": "📅",
+      "color": "#5B8DEF"
+    },
+    "skills": [
+      {
+        "vi": "Tìm giờ trống chung",
+        "en": "Find a time that suits everyone"
+      },
+      {
+        "vi": "Gửi lời mời họp",
+        "en": "Send meeting invites"
+      },
+      {
+        "vi": "Tóm tắt lịch trong ngày",
+        "en": "Today's agenda"
+      }
+    ],
+    "how_it_works": [
+      {
+        "title": {
+          "vi": "Kết nối lịch",
+          "en": "Connect your calendar"
+        },
+        "body": {
+          "vi": "Chọn Google Calendar hoặc Outlook. Cally chỉ thấy lịch bạn kết nối.",
+          "en": "Pick Google Calendar or Outlook. Cally only sees the calendar you connect."
+        }
+      },
+      {
+        "title": {
+          "vi": "Nhắn việc cần xếp",
+          "en": "Say what to book"
+        },
+        "body": {
+          "vi": "Chỉ cần nhắn: \"đặt họp 30 phút với An tuần này\".",
+          "en": "Just write: \"book 30 minutes with An this week\"."
+        }
+      },
+      {
+        "title": {
+          "vi": "Duyệt, hoặc để Cally tự làm",
+          "en": "Approve, or let Cally act"
+        },
+        "body": {
+          "vi": "Bạn chọn mức tự chủ. Lời mời gửi người khác luôn có giới hạn mỗi ngày.",
+          "en": "You choose the autonomy level. Invites to other people always have a daily cap."
+        }
+      }
+    ],
+    "faq": [
+      {
+        "q": {
+          "vi": "Cally có đọc email của tôi không?",
+          "en": "Does Cally read my email?"
+        },
+        "a": {
+          "vi": "Không. Cally chỉ dùng lịch và danh bạ bạn kết nối.",
+          "en": "No. Cally only uses the calendar and contacts you connect."
+        }
+      },
+      {
+        "q": {
+          "vi": "Cally có tự làm gì khi tôi không nhắn không?",
+          "en": "Does Cally do anything when I don't ask?"
+        },
+        "a": {
+          "vi": "Không. Cally chỉ làm việc khi bạn nhắn.",
+          "en": "No. Cally only works when you ask."
+        }
+      },
+      {
+        "q": {
+          "vi": "Tôi dừng Cally được không?",
+          "en": "Can I stop Cally?"
+        },
+        "a": {
+          "vi": "Được, bất cứ lúc nào. Những việc đang chờ duyệt sẽ bị huỷ.",
+          "en": "Yes, at any time. Anything waiting for your approval is cancelled."
+        }
+      }
+    ],
+    "changelog": {
+      "vi": "1.2.0: đặt phòng họp có phí, trong ngân sách mỗi tháng.",
+      "en": "1.2.0: book paid meeting rooms within a monthly budget."
+    }
+  },
+  "setup": {
+    "questions": [
+      {
+        "id": "calendar",
+        "type": "single",
+        "label": {
+          "vi": "Bạn dùng lịch nào?",
+          "en": "Which calendar do you use?"
+        },
+        "options": [
+          {
+            "value": "google",
+            "label": "Google Calendar"
+          },
+          {
+            "value": "outlook",
+            "label": "Outlook"
+          }
+        ],
+        "default": "google",
+        "required": true
+      },
+      {
+        "id": "work_hours",
+        "type": "single",
+        "label": {
+          "vi": "Giờ làm việc",
+          "en": "Working hours"
+        },
+        "help": {
+          "vi": "Cally chỉ xếp họp trong khung giờ này.",
+          "en": "Cally only books meetings inside these hours."
+        },
+        "options": [
+          {
+            "value": "8-17",
+            "label": "8:00–17:00"
+          },
+          {
+            "value": "9-18",
+            "label": "9:00–18:00"
+          },
+          {
+            "value": "10-19",
+            "label": "10:00–19:00"
+          }
+        ],
+        "default": "9-18",
+        "required": true
+      },
+      {
+        "id": "buffer_min",
+        "type": "number",
+        "label": {
+          "vi": "Nghỉ giữa hai cuộc họp (phút)",
+          "en": "Break between meetings (minutes)"
+        },
+        "min": 0,
+        "max": 60,
+        "integer": true,
+        "default": 10
+      },
+      {
+        "id": "focus_days",
+        "type": "multi",
+        "label": {
+          "vi": "Ngày không xếp họp",
+          "en": "No-meeting days"
+        },
+        "options": [
+          {
+            "value": "mon",
+            "label": {
+              "vi": "Thứ Hai",
+              "en": "Monday"
+            }
+          },
+          {
+            "value": "tue",
+            "label": {
+              "vi": "Thứ Ba",
+              "en": "Tuesday"
+            }
+          },
+          {
+            "value": "wed",
+            "label": {
+              "vi": "Thứ Tư",
+              "en": "Wednesday"
+            }
+          },
+          {
+            "value": "thu",
+            "label": {
+              "vi": "Thứ Năm",
+              "en": "Thursday"
+            }
+          },
+          {
+            "value": "fri",
+            "label": {
+              "vi": "Thứ Sáu",
+              "en": "Friday"
+            }
+          }
+        ],
+        "default": []
+      },
+      {
+        "id": "invite_external",
+        "type": "single",
+        "label": {
+          "vi": "Lời mời gửi người khác",
+          "en": "Invites to other people"
+        },
+        "options": [
+          {
+            "value": "auto",
+            "label": {
+              "vi": "Cally tự gửi, trong giới hạn",
+              "en": "Cally sends them, within a cap"
+            }
+          },
+          {
+            "value": "ask",
+            "label": {
+              "vi": "Luôn hỏi tôi trước",
+              "en": "Always ask me first"
+            }
+          }
+        ],
+        "default": "ask",
+        "required": true
+      },
+      {
+        "id": "daily_cap",
+        "type": "number",
+        "label": {
+          "vi": "Tối đa bao nhiêu lời mời mỗi ngày?",
+          "en": "At most how many invites a day?"
+        },
+        "help": {
+          "vi": "Từ 1 đến 20.",
+          "en": "From 1 to 20."
+        },
+        "min": 1,
+        "max": 20,
+        "integer": true,
+        "default": 10,
+        "required": true,
+        "show_if": {
+          "question": "invite_external",
+          "in": [
+            "auto"
+          ]
+        }
+      },
+      {
+        "id": "invite_note",
+        "type": "text",
+        "label": {
+          "vi": "Lời nhắn kèm lời mời",
+          "en": "Note added to invites"
+        },
+        "help": {
+          "vi": "Để trống nếu không cần.",
+          "en": "Leave empty if you don't need one."
+        },
+        "show_if": {
+          "question": "invite_external",
+          "in": [
+            "auto"
+          ]
+        }
+      },
+      {
+        "id": "careful",
+        "type": "toggle",
+        "label": {
+          "vi": "Chế độ thận trọng",
+          "en": "Careful mode"
+        },
+        "help": {
+          "vi": "Cally hỏi bạn trước cả những việc nhỏ.",
+          "en": "Cally asks before small things too."
+        },
+        "default": false
+      }
+    ],
+    "autonomy": {
+      "max": 4,
+      "default": 2
+    },
+    "rules": [
+      {
+        "if": {
+          "question": "invite_external",
+          "in": [
+            "ask"
+          ]
+        },
+        "then": {
+          "reclass": {
+            "action": "send_invite",
+            "class": "always_ask"
+          }
+        }
+      },
+      {
+        "if": {
+          "question": "daily_cap"
+        },
+        "then": {
+          "limit": {
+            "action": "send_invite",
+            "per": "day",
+            "max_from": "daily_cap"
+          }
+        }
+      },
+      {
+        "if": {
+          "question": "careful",
+          "in": [
+            true
+          ]
+        },
+        "then": {
+          "autonomy": 1,
+          "reclass": {
+            "action": "cancel_event",
+            "class": "risky"
+          }
+        }
+      },
+      {
+        "if": {
+          "question": "calendar",
+          "in": [
+            "outlook"
+          ]
+        },
+        "then": {
+          "limit": {
+            "action": "create_event",
+            "per": "day",
+            "max": 10
+          }
+        }
+      }
+    ]
+  },
+  "connections": [
+    {
+      "id": "calendar",
+      "title": {
+        "vi": "Lịch",
+        "en": "Calendar"
+      },
+      "connectors": [
+        "google-calendar",
+        "outlook-calendar"
+      ],
+      "required": true
+    },
+    {
+      "id": "contacts",
+      "title": {
+        "vi": "Danh bạ",
+        "en": "Contacts"
+      },
+      "connectors": [
+        "google-contacts"
+      ],
+      "required": false,
+      "show_if": {
+        "question": "calendar",
+        "in": [
+          "google"
+        ]
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "find_slots",
+      "title": {
+        "vi": "Xem giờ trống",
+        "en": "Check free time"
+      },
+      "class": "read",
+      "via": {
+        "connection": "calendar",
+        "tool": "free_busy"
+      },
+      "params": [
+        {
+          "name": "attendees",
+          "label": {
+            "vi": "Người tham dự",
+            "en": "Attendees"
+          },
+          "type": "list",
+          "required": true
+        },
+        {
+          "name": "timeMin",
+          "label": {
+            "vi": "Từ",
+            "en": "From"
+          },
+          "type": "datetime",
+          "required": true
+        },
+        {
+          "name": "timeMax",
+          "label": {
+            "vi": "Đến",
+            "en": "To"
+          },
+          "type": "datetime",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "draft_agenda",
+      "title": {
+        "vi": "Soạn chương trình họp",
+        "en": "Draft an agenda"
+      },
+      "class": "draft",
+      "via": "bot",
+      "params": [
+        {
+          "name": "title",
+          "label": {
+            "vi": "Tiêu đề",
+            "en": "Title"
+          },
+          "type": "text",
+          "editable": true,
+          "required": true
+        },
+        {
+          "name": "agenda",
+          "label": {
+            "vi": "Nội dung",
+            "en": "Agenda"
+          },
+          "type": "longtext",
+          "editable": true
+        }
+      ]
+    },
+    {
+      "id": "create_event",
+      "title": {
+        "vi": "Tạo sự kiện trong lịch của bạn",
+        "en": "Create an event in your calendar"
+      },
+      "class": "minor",
+      "via": {
+        "connection": "calendar",
+        "tool": "create_event"
+      },
+      "params": [
+        {
+          "name": "title",
+          "label": {
+            "vi": "Tiêu đề",
+            "en": "Title"
+          },
+          "type": "text",
+          "editable": true,
+          "required": true
+        },
+        {
+          "name": "start",
+          "label": {
+            "vi": "Bắt đầu",
+            "en": "Starts"
+          },
+          "type": "datetime",
+          "editable": true,
+          "required": true
+        },
+        {
+          "name": "end",
+          "label": {
+            "vi": "Kết thúc",
+            "en": "Ends"
+          },
+          "type": "datetime",
+          "editable": true
+        },
+        {
+          "name": "attendees",
+          "label": {
+            "vi": "Người tham dự",
+            "en": "Attendees"
+          },
+          "type": "list"
+        }
+      ],
+      "limit": {
+        "per": "day",
+        "max": 20,
+        "unit": "count"
+      },
+      "expires_in_s": 86400
+    },
+    {
+      "id": "cancel_event",
+      "title": {
+        "vi": "Huỷ một sự kiện của bạn",
+        "en": "Cancel one of your events"
+      },
+      "class": "minor",
+      "via": {
+        "connection": "calendar",
+        "tool": "delete_event"
+      },
+      "params": [
+        {
+          "name": "eventId",
+          "label": {
+            "vi": "Mã sự kiện",
+            "en": "Event id"
+          },
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "title",
+          "label": {
+            "vi": "Tiêu đề",
+            "en": "Title"
+          },
+          "type": "text"
+        }
+      ],
+      "expires_in_s": 3600
+    },
+    {
+      "id": "send_invite",
+      "title": {
+        "vi": "Gửi lời mời họp",
+        "en": "Send a meeting invite"
+      },
+      "class": "spend_or_send",
+      "via": "bot",
+      "params": [
+        {
+          "name": "to",
+          "label": {
+            "vi": "Gửi tới",
+            "en": "To"
+          },
+          "type": "list",
+          "required": true
+        },
+        {
+          "name": "start",
+          "label": {
+            "vi": "Bắt đầu",
+            "en": "Starts"
+          },
+          "type": "datetime",
+          "editable": true,
+          "required": true
+        },
+        {
+          "name": "duration_min",
+          "label": {
+            "vi": "Thời lượng (phút)",
+            "en": "Length (minutes)"
+          },
+          "type": "number",
+          "editable": true
+        },
+        {
+          "name": "message",
+          "label": {
+            "vi": "Lời nhắn",
+            "en": "Message"
+          },
+          "type": "longtext",
+          "editable": true
+        }
+      ],
+      "limit": {
+        "per": "day",
+        "max": 20,
+        "unit": "count"
+      },
+      "expires_in_s": 86400
+    },
+    {
+      "id": "book_room",
+      "title": {
+        "vi": "Đặt phòng họp có phí",
+        "en": "Book a paid meeting room"
+      },
+      "class": "spend_or_send",
+      "via": "bot",
+      "params": [
+        {
+          "name": "room",
+          "label": {
+            "vi": "Phòng",
+            "en": "Room"
+          },
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "start",
+          "label": {
+            "vi": "Bắt đầu",
+            "en": "Starts"
+          },
+          "type": "datetime",
+          "required": true
+        },
+        {
+          "name": "cost",
+          "label": {
+            "vi": "Chi phí (VND)",
+            "en": "Cost (VND)"
+          },
+          "type": "money",
+          "required": true
+        }
+      ],
+      "limit": {
+        "per": "month",
+        "max": 2000000,
+        "unit": "amount",
+        "amount_param": "cost"
+      },
+      "expires_in_s": 7200
+    },
+    {
+      "id": "clear_day",
+      "title": {
+        "vi": "Huỷ mọi cuộc họp trong một ngày",
+        "en": "Cancel every meeting on a day"
+      },
+      "class": "risky",
+      "via": {
+        "connection": "calendar",
+        "tool": "clear_day"
+      },
+      "params": [
+        {
+          "name": "date",
+          "label": {
+            "vi": "Ngày",
+            "en": "Date"
+          },
+          "type": "datetime",
+          "required": true
+        },
+        {
+          "name": "notify",
+          "label": {
+            "vi": "Báo cho người tham dự",
+            "en": "Tell the attendees"
+          },
+          "type": "boolean",
+          "editable": true
+        }
+      ]
+    },
+    {
+      "id": "share_calendar",
+      "title": {
+        "vi": "Chia sẻ lịch của bạn",
+        "en": "Share your calendar"
+      },
+      "class": "always_ask",
+      "via": {
+        "connection": "calendar",
+        "tool": "share_calendar"
+      },
+      "params": [
+        {
+          "name": "email",
+          "label": {
+            "vi": "Email người nhận",
+            "en": "Recipient's email"
+          },
+          "type": "text",
+          "required": true
+        }
+      ]
+    }
+  ],
+  "schedule": {
+    "trigger": "on_demand"
+  },
+  "ui": {
+    "suggestions": [
+      {
+        "vi": "Đặt họp 30 phút với An tuần này",
+        "en": "Book 30 minutes with An this week"
+      },
+      {
+        "vi": "Hôm nay tôi có họp gì?",
+        "en": "What's on today?"
+      },
+      {
+        "vi": "Dời cuộc họp chiều nay sang mai",
+        "en": "Move this afternoon's meeting to tomorrow"
+      }
+    ],
+    "stats": [
+      {
+        "id": "booked",
+        "label": {
+          "vi": "Cuộc họp đã xếp",
+          "en": "Meetings booked"
+        }
+      },
+      {
+        "id": "hours_saved",
+        "label": {
+          "vi": "Giờ tiết kiệm",
+          "en": "Hours saved"
+        }
+      }
+    ],
+    "views": [
+      {
+        "id": "events",
+        "title": {
+          "vi": "Lịch họp",
+          "en": "Meetings"
+        },
+        "kpis": [
+          {
+            "id": "this_week",
+            "label": {
+              "vi": "Tuần này",
+              "en": "This week"
+            }
+          },
+          {
+            "id": "pending",
+            "label": {
+              "vi": "Chờ phản hồi",
+              "en": "Awaiting replies"
+            }
+          }
+        ],
+        "filters": [
+          {
+            "id": "status",
+            "label": {
+              "vi": "Trạng thái",
+              "en": "Status"
+            },
+            "type": "select",
+            "options": [
+              {
+                "value": "upcoming",
+                "label": {
+                  "vi": "Sắp tới",
+                  "en": "Upcoming"
+                }
+              },
+              {
+                "value": "past",
+                "label": {
+                  "vi": "Đã qua",
+                  "en": "Past"
+                }
+              },
+              {
+                "value": "cancelled",
+                "label": {
+                  "vi": "Đã huỷ",
+                  "en": "Cancelled"
+                }
+              }
+            ]
+          }
+        ],
+        "search": true,
+        "columns": [
+          {
+            "id": "title",
+            "label": {
+              "vi": "Tiêu đề",
+              "en": "Title"
+            },
+            "type": "text"
+          },
+          {
+            "id": "start",
+            "label": {
+              "vi": "Bắt đầu",
+              "en": "Starts"
+            },
+            "type": "datetime",
+            "sortable": true
+          },
+          {
+            "id": "organizer",
+            "label": {
+              "vi": "Người tổ chức",
+              "en": "Organizer"
+            },
+            "type": "person"
+          },
+          {
+            "id": "attendees",
+            "label": {
+              "vi": "Số người",
+              "en": "People"
+            },
+            "type": "number",
+            "sortable": true
+          },
+          {
+            "id": "status",
+            "label": {
+              "vi": "Trạng thái",
+              "en": "Status"
+            },
+            "type": "badge"
+          },
+          {
+            "id": "link",
+            "label": {
+              "vi": "Mở",
+              "en": "Open"
+            },
+            "type": "link"
+          }
+        ],
+        "row_actions": [
+          {
+            "id": "reschedule",
+            "label": {
+              "vi": "Dời lịch",
+              "en": "Reschedule"
+            },
+            "style": "primary"
+          },
+          {
+            "id": "agenda",
+            "label": {
+              "vi": "Soạn chương trình",
+              "en": "Draft agenda"
+            },
+            "style": "default"
+          },
+          {
+            "id": "cancel",
+            "label": {
+              "vi": "Huỷ",
+              "en": "Cancel"
+            },
+            "style": "danger"
+          }
+        ]
+      },
+      {
+        "id": "invites",
+        "title": {
+          "vi": "Lời mời đã gửi",
+          "en": "Invites sent"
+        },
+        "columns": [
+          {
+            "id": "to",
+            "label": {
+              "vi": "Người nhận",
+              "en": "To"
+            },
+            "type": "person"
+          },
+          {
+            "id": "sent_at",
+            "label": {
+              "vi": "Gửi lúc",
+              "en": "Sent"
+            },
+            "type": "datetime"
+          },
+          {
+            "id": "fit",
+            "label": {
+              "vi": "Độ hợp giờ",
+              "en": "Time fit"
+            },
+            "type": "score"
+          }
+        ]
+      }
+    ]
+  },
+  "service": {
+    "history": 20,
+    "turn_timeout_s": 120
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "name": "@koltahq/conformance",
+  "version": "0.1.0",
+  "description": "The kolta.bot/v1 conformance kit: plays Kolta against your bot service and checks its answers.",
+  "homepage": "https://github.com/koltahq/kolta-sdk#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/koltahq/kolta-sdk.git",
+    "directory": "typescript/conformance"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=24.7"
+  },
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./kit": "./src/kit.ts"
+  },
+  "bin": {
+    "kolta-conformance": "./src/cli.ts"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "node ../build.mjs",
+    "test": "vitest run --maxWorkers=2",
+    "types:check": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@koltahq/contract": "workspace:*"
+  },
+  "devDependencies": {
+    "@koltahq/bot-sdk": "workspace:*",
+    "tsx": "^4.23.15"
+  },
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./kit": {
+        "types": "./dist/kit.d.ts",
+        "default": "./dist/kit.js"
+      }
+    },
+    "bin": {
+      "kolta-conformance": "./dist/cli.js"
+    }
+  }
+}

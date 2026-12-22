@@ -1,0 +1,15 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "rootDir": "src",
+    "outDir": "dist",
+    "declaration": true,
+    // The contract as it is published, not its sources: they are outside rootDir.
+    "paths": {
+      "@koltahq/contract": ["../contract/dist/index.d.ts"],
+      "@koltahq/contract/*": ["../contract/dist/*.d.ts"]
+    }
+  },
+  "include": ["src"]
+}

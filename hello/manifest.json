@@ -1,0 +1,11 @@
+{
+  "protocol": "kolta.bot/v1",
+  "bot": { "id": "hello", "version": "0.1.0" },
+  "listing": {
+    "name": "Hello",
+    "role": "Sample bot",
+    "category": "sample",
+    "tagline": "Repeats what you say",
+    "description": "The smallest bot there is: it repeats each message."
+  }
+}

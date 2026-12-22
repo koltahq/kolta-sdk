@@ -1,0 +1,297 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kolta.bot/schema/v1/bot-events.schema.json",
+  "title": "kolta.bot/v1 bot event (bot to Kolta)",
+  "type": "object",
+  "discriminator": { "propertyName": "type" },
+  "oneOf": [
+    { "$ref": "#/$defs/MessageDelta" },
+    { "$ref": "#/$defs/MessageComplete" },
+    { "$ref": "#/$defs/Error" },
+    { "$ref": "#/$defs/Progress" },
+    { "$ref": "#/$defs/Report" },
+    { "$ref": "#/$defs/Stats" },
+    { "$ref": "#/$defs/Attention" },
+    { "$ref": "#/$defs/AttentionClear" }
+  ],
+  "$defs": {
+    "BotRef": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "EventRef": { "$ref": "events.schema.json#/$defs/EventId" },
+    "Code": {
+      "description": "a snake_case code: a lowercase letter, then up to 63 lowercase letters, digits or _",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,63}$"
+    },
+    "AttentionCode": {
+      "allOf": [
+        { "$ref": "#/$defs/Code" },
+        { "description": "a code that does not start with kolta_: those codes belong to Kolta", "not": { "type": "string", "pattern": "^kolta_" } }
+      ]
+    },
+    "CardId": {
+      "description": "1 to 128 visible characters: no whitespace or control characters",
+      "type": "string",
+      "pattern": "^[^\\s\\p{Cc}]{1,128}$"
+    },
+    "Files": { "type": "array", "items": { "$ref": "events.schema.json#/$defs/FileId" } },
+    "Cards": { "type": "array", "items": { "$ref": "#/$defs/Card" } },
+    "Tone": { "enum": ["info", "good", "warn", "bad"] },
+    "FinishReason": { "enum": ["stop", "length", "cancelled", "error"] },
+    "MessageDelta": {
+      "type": "object",
+      "required": ["type", "delta"],
+      "properties": {
+        "type": { "const": "message.delta" },
+        "id": { "$ref": "#/$defs/BotRef" },
+        "in_reply_to": { "$ref": "#/$defs/EventRef" },
+        "message_id": { "$ref": "#/$defs/BotRef" },
+        "delta": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "MessageComplete": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": { "const": "message.complete" },
+        "id": { "$ref": "#/$defs/BotRef" },
+        "in_reply_to": { "$ref": "#/$defs/EventRef" },
+        "message_id": { "$ref": "#/$defs/BotRef" },
+        "text": { "type": "string" },
+        "cards": { "$ref": "#/$defs/Cards" },
+        "files": { "$ref": "#/$defs/Files" },
+        "suggestions": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "finish_reason": { "$ref": "#/$defs/FinishReason" }
+      },
+      "additionalProperties": false
+    },
+    "Error": {
+      "type": "object",
+      "required": ["type", "code", "message", "retryable"],
+      "properties": {
+        "type": { "const": "error" },
+        "id": { "$ref": "#/$defs/BotRef" },
+        "in_reply_to": { "$ref": "#/$defs/EventRef" },
+        "code": { "$ref": "#/$defs/Code" },
+        "message": { "type": "string", "minLength": 1 },
+        "retryable": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "Progress": {
+      "type": "object",
+      "required": ["type", "text"],
+      "properties": {
+        "type": { "const": "progress" },
+        "id": { "$ref": "#/$defs/BotRef" },
+        "in_reply_to": { "$ref": "#/$defs/EventRef" },
+        "text": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    },
+    "Report": {
+      "type": "object",
+      "required": ["type", "title", "summary"],
+      "properties": {
+        "type": { "const": "report" },
+        "id": { "$ref": "#/$defs/BotRef" },
+        "in_reply_to": { "$ref": "#/$defs/EventRef" },
+        "title": { "type": "string", "minLength": 1 },
+        "summary": { "type": "string" },
+        "cards": { "$ref": "#/$defs/Cards" },
+        "files": { "$ref": "#/$defs/Files" },
+        "run_id": { "$ref": "events.schema.json#/$defs/RunId" },
+        "highlight": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "Stats": {
+      "type": "object",
+      "required": ["type", "items"],
+      "properties": {
+        "type": { "const": "stats" },
+        "id": { "$ref": "#/$defs/BotRef" },
+        "in_reply_to": { "$ref": "#/$defs/EventRef" },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "value"],
+            "properties": {
+              "id": { "$ref": "manifest.schema.json#/$defs/Id" },
+              "value": { "type": ["number", "string"] },
+              "unit": { "type": "string", "minLength": 1 },
+              "trend": { "enum": ["up", "down", "flat"] }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "Attention": {
+      "type": "object",
+      "required": ["type", "code", "title", "detail", "severity"],
+      "properties": {
+        "type": { "const": "attention" },
+        "id": { "$ref": "#/$defs/BotRef" },
+        "in_reply_to": { "$ref": "#/$defs/EventRef" },
+        "code": { "$ref": "#/$defs/AttentionCode" },
+        "title": { "type": "string", "minLength": 1 },
+        "detail": { "type": "string" },
+        "severity": { "enum": ["warning", "blocking"] },
+        "resolve": { "$ref": "#/$defs/AttentionResolve" }
+      },
+      "additionalProperties": false
+    },
+    "AttentionClear": {
+      "type": "object",
+      "required": ["type", "code"],
+      "properties": {
+        "type": { "const": "attention.clear" },
+        "id": { "$ref": "#/$defs/BotRef" },
+        "in_reply_to": { "$ref": "#/$defs/EventRef" },
+        "code": { "$ref": "#/$defs/AttentionCode" }
+      },
+      "additionalProperties": false
+    },
+    "AttentionResolve": {
+      "type": "object",
+      "discriminator": { "propertyName": "kind" },
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["kind", "connection"],
+          "properties": {
+            "kind": { "const": "connection" },
+            "connection": { "$ref": "manifest.schema.json#/$defs/Id" }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["kind", "question"],
+          "properties": {
+            "kind": { "const": "setup" },
+            "question": { "$ref": "manifest.schema.json#/$defs/Id" }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["kind", "url", "label"],
+          "properties": {
+            "kind": { "const": "link" },
+            "url": { "$ref": "manifest.schema.json#/$defs/Url" },
+            "label": { "$ref": "manifest.schema.json#/$defs/Text" }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "Card": {
+      "type": "object",
+      "required": ["id", "title"],
+      "properties": {
+        "id": { "$ref": "#/$defs/CardId" },
+        "title": { "type": "string", "minLength": 1 },
+        "subtitle": { "type": "string" },
+        "avatar": {
+          "type": "object",
+          "required": ["text"],
+          "properties": {
+            "text": { "type": "string", "minLength": 1 },
+            "color": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" }
+          },
+          "additionalProperties": false
+        },
+        "body": { "type": "string" },
+        "score": {
+          "type": "object",
+          "required": ["value"],
+          "properties": {
+            "value": { "type": "number", "minimum": 0, "maximum": 100 },
+            "label": { "type": "string", "minLength": 1 }
+          },
+          "additionalProperties": false
+        },
+        "metrics": {
+          "type": "array",
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": ["label", "value"],
+            "properties": {
+              "label": { "type": "string", "minLength": 1 },
+              "value": { "type": "string", "minLength": 1 },
+              "note": { "type": "string", "minLength": 1 },
+              "tone": { "$ref": "#/$defs/Tone" }
+            },
+            "additionalProperties": false
+          }
+        },
+        "badges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["text"],
+            "properties": {
+              "text": { "type": "string", "minLength": 1 },
+              "tone": { "$ref": "#/$defs/Tone" }
+            },
+            "additionalProperties": false
+          }
+        },
+        "tags": { "$comment": "Section 3 Lengths: at most 8 tags, 12 fields and 4 buttons.", "type": "array", "maxItems": 8, "items": { "type": "string", "minLength": 1 } },
+        "fields": {
+          "type": "array",
+          "maxItems": 12,
+          "items": {
+            "type": "object",
+            "required": ["label", "value"],
+            "properties": {
+              "label": { "type": "string", "minLength": 1 },
+              "value": { "type": "string" }
+            },
+            "additionalProperties": false
+          }
+        },
+        "steps": {
+          "type": "object",
+          "required": ["items", "current"],
+          "properties": {
+            "items": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+            "current": { "type": "integer", "minimum": 0 }
+          },
+          "additionalProperties": false
+        },
+        "link": {
+          "type": "object",
+          "required": ["url"],
+          "properties": {
+            "url": { "$ref": "manifest.schema.json#/$defs/Url" },
+            "label": { "type": "string", "minLength": 1 }
+          },
+          "additionalProperties": false
+        },
+        "buttons": {
+          "type": "array",
+          "maxItems": 4,
+          "$comment": "Ids are unique within a card's buttons: the validators check it.",
+          "items": {
+            "type": "object",
+            "required": ["id", "label"],
+            "properties": {
+              "id": { "$ref": "manifest.schema.json#/$defs/Id" },
+              "label": { "type": "string", "minLength": 1 },
+              "style": { "$ref": "manifest.schema.json#/$defs/ButtonStyle" },
+              "value": { "type": "string" }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

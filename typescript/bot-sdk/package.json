@@ -1,0 +1,53 @@
+{
+  "name": "@koltahq/bot-sdk",
+  "version": "0.1.0",
+  "description": "Build a bot service for Kolta: verified events, signed Bot API calls, streaming answers.",
+  "homepage": "https://github.com/koltahq/kolta-sdk#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/koltahq/kolta-sdk.git",
+    "directory": "typescript/bot-sdk"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=24.7"
+  },
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./node": "./src/node.ts"
+  },
+  "bin": {
+    "kolta-bot": "./src/cli.ts"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "node ../build.mjs",
+    "test": "vitest run --maxWorkers=2",
+    "types:check": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@koltahq/contract": "workspace:*"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.1"
+  },
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./node": {
+        "types": "./dist/node.d.ts",
+        "default": "./dist/node.js"
+      }
+    },
+    "bin": {
+      "kolta-bot": "./dist/cli.js"
+    }
+  }
+}

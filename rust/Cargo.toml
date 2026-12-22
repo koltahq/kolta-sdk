@@ -1,0 +1,39 @@
+[package]
+name = "kolta-sdk"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Build a bot service for Kolta: verified events, signed Bot API calls, streaming answers (protocol kolta.bot/v1)."
+repository = "https://github.com/koltahq/kolta-sdk"
+readme = "README.md"
+include = ["src", "examples", "README.md"]
+
+[dependencies]
+aws-lc-rs = "1.18" # the first with ML-DSA outside its unstable module
+base64 = "0.22"
+bytes = "1"
+futures-util = { version = "0.3", default-features = false, features = ["std"] }
+http = "1"
+http-body = "1"
+http-body-util = "0.1"
+httpdate = "1"
+hyper = { version = "1", features = ["http1", "server"] }
+hyper-util = { version = "0.1", features = ["tokio"] }
+percent-encoding = "2"
+reqwest = "0.13"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1.44", features = ["macros", "net", "rt", "sync", "time"] }
+tokio-util = "0.7"
+tracing = "0.1"
+uuid = { version = "1", features = ["v4"] }
+
+[dev-dependencies]
+tokio = { version = "1.44", features = ["io-util", "rt-multi-thread", "test-util"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_debug_implementations = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }

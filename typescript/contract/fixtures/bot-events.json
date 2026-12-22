@@ -1,0 +1,241 @@
+{
+  "message.delta": {
+    "type": "message.delta",
+    "in_reply_to": "evt_01JE7Q3M9X5T2B8K4N6P0R1S2V",
+    "message_id": "m-01",
+    "delta": "Mình tìm được 2 giờ trống "
+  },
+  "message.complete": {
+    "type": "message.complete",
+    "id": "m-01-complete",
+    "in_reply_to": "evt_01JE7Q3M9X5T2B8K4N6P0R1S2V",
+    "message_id": "m-01",
+    "text": "Mình tìm được **2 giờ trống** chung với An vào thứ Năm:",
+    "cards": [
+      {
+        "id": "slot_1",
+        "title": "Thứ Năm 3/12, 14:00–14:30",
+        "subtitle": "Họp với Nguyễn Minh An",
+        "avatar": {
+          "text": "MA",
+          "color": "#8B5CF6"
+        },
+        "body": "Cả hai đều rảnh. Không trùng giờ nghỉ trưa.",
+        "score": {
+          "value": 92,
+          "label": "Độ hợp"
+        },
+        "metrics": [
+          {
+            "label": "Còn trống",
+            "value": "2 giờ",
+            "note": "trước và sau",
+            "tone": "good"
+          },
+          {
+            "label": "Múi giờ",
+            "value": "GMT+7"
+          }
+        ],
+        "badges": [
+          {
+            "text": "Đề xuất",
+            "tone": "good"
+          }
+        ],
+        "tags": [
+          "Trực tuyến",
+          "Google Meet"
+        ],
+        "fields": [
+          {
+            "label": "Người tham dự",
+            "value": "an@example.com"
+          },
+          {
+            "label": "Thời lượng",
+            "value": "30 phút"
+          }
+        ],
+        "steps": {
+          "items": [
+            "Tìm giờ",
+            "Gửi lời mời",
+            "Đã xác nhận"
+          ],
+          "current": 0
+        },
+        "link": {
+          "url": "https://calendar.google.com/calendar/r/week/2026/12/3",
+          "label": "Xem trong lịch"
+        },
+        "buttons": [
+          {
+            "id": "book",
+            "label": "Đặt giờ này",
+            "style": "primary",
+            "value": "2026-12-03T07:00:00Z"
+          },
+          {
+            "id": "other",
+            "label": "Tìm giờ khác",
+            "style": "default"
+          }
+        ]
+      }
+    ],
+    "files": [
+      "file_01JE7QG4H6K8M0P2R4T6V8X0Z2"
+    ],
+    "suggestions": [
+      "Đặt 14:00",
+      "Tìm ngày khác"
+    ],
+    "finish_reason": "stop"
+  },
+  "error": {
+    "type": "error",
+    "in_reply_to": "evt_01JE7Q3M9X5T2B8K4N6P0R1S2V",
+    "code": "calendar_unavailable",
+    "message": "Google Calendar đang không trả lời. Bạn thử lại sau ít phút nhé.",
+    "retryable": true
+  },
+  "progress": {
+    "type": "progress",
+    "in_reply_to": "evt_01JE7Q3M9X5T2B8K4N6P0R1S2V",
+    "text": "Đang xem lịch của An"
+  },
+  "report": {
+    "type": "report",
+    "id": "report-run_01JF3A00000000000000000001",
+    "in_reply_to": "evt_01JF3A0000000000000000RUN1",
+    "title": "5 ứng viên mới cho Senior Backend Engineer",
+    "summary": "Sáng nay Remi tìm được **5 ứng viên** đạt từ 75 điểm. Người khớp nhất là _Nguyễn Minh An_.",
+    "cards": [
+      {
+        "id": "c1",
+        "title": "Nguyễn Minh An",
+        "subtitle": "Senior Backend · 6 năm",
+        "avatar": {
+          "text": "MA",
+          "color": "#8B5CF6"
+        },
+        "body": "Khớp 4/5 tiêu chí.",
+        "score": {
+          "value": 87,
+          "label": "Độ khớp"
+        },
+        "metrics": [
+          {
+            "label": "Lương mong muốn",
+            "value": "62 triệu",
+            "note": "trong khoảng lương",
+            "tone": "good"
+          }
+        ],
+        "badges": [
+          {
+            "text": "Mới",
+            "tone": "info"
+          }
+        ],
+        "tags": [
+          "Go",
+          "Kubernetes",
+          "gRPC"
+        ],
+        "fields": [
+          {
+            "label": "Kinh nghiệm",
+            "value": "6 năm Go"
+          }
+        ],
+        "steps": {
+          "items": [
+            "Tìm thấy",
+            "Sàng lọc",
+            "Mời"
+          ],
+          "current": 1
+        },
+        "link": {
+          "url": "https://www.linkedin.com/in/nguyen-minh-an",
+          "label": "Xem hồ sơ"
+        },
+        "buttons": [
+          {
+            "id": "invite",
+            "label": "Mời phỏng vấn",
+            "style": "primary",
+            "value": "an-123"
+          },
+          {
+            "id": "skip",
+            "label": "Bỏ qua"
+          }
+        ]
+      }
+    ],
+    "run_id": "run_01JF3A00000000000000000001",
+    "highlight": true
+  },
+  "stats": {
+    "type": "stats",
+    "items": [
+      {
+        "id": "booked",
+        "value": 12,
+        "unit": "cuộc",
+        "trend": "up"
+      },
+      {
+        "id": "hours_saved",
+        "value": "4 giờ 30 phút",
+        "trend": "flat"
+      }
+    ]
+  },
+  "attention": {
+    "type": "attention",
+    "code": "calendar_expired",
+    "title": "Cần kết nối lại Google Calendar",
+    "detail": "Quyền truy cập lịch đã hết hạn. Cally không xem được lịch cho tới khi bạn kết nối lại.",
+    "severity": "blocking",
+    "resolve": {
+      "kind": "connection",
+      "connection": "calendar"
+    }
+  },
+  "attention.clear": {
+    "type": "attention.clear",
+    "code": "calendar_expired"
+  },
+  "attention_resolve": [
+    {
+      "type": "attention",
+      "code": "work_hours_missing",
+      "title": "Chưa có giờ làm việc",
+      "detail": "Hãy chọn giờ làm việc để Cally biết khi nào được xếp họp.",
+      "severity": "warning",
+      "resolve": {
+        "kind": "setup",
+        "question": "work_hours"
+      }
+    },
+    {
+      "type": "attention",
+      "code": "room_account",
+      "title": "Tài khoản đặt phòng cần xác minh",
+      "detail": "Nhà cung cấp phòng họp yêu cầu xác minh email.",
+      "severity": "warning",
+      "resolve": {
+        "kind": "link",
+        "url": "https://rooms.example.com/verify",
+        "label": {
+          "vi": "Xác minh",
+          "en": "Verify"
+        }
+      }
+    }
+  ]
+}

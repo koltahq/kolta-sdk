@@ -1,0 +1,183 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kolta.bot/schema/v1/events.schema.json",
+  "title": "kolta.bot/v1 event (Kolta to bot)",
+  "type": "object",
+  "required": ["protocol", "id", "type", "time", "attempt", "deadline_ms", "bot", "hire", "token", "data"],
+  "properties": {
+    "protocol": { "const": "kolta.bot/v1" },
+    "id": { "$ref": "#/$defs/EventId" },
+    "type": {
+      "enum": [
+        "hire.sync",
+        "message.created",
+        "card.action",
+        "action.resolved",
+        "schedule.due",
+        "view.query",
+        "view.action",
+        "ping"
+      ]
+    },
+    "time": { "type": "string", "format": "date-time" },
+    "attempt": { "type": "integer", "minimum": 1 },
+    "deadline_ms": { "type": "integer", "minimum": 1, "maximum": 900000 },
+    "bot": {
+      "type": "object",
+      "required": ["id", "version"],
+      "properties": {
+        "id": { "$ref": "manifest.schema.json#/$defs/BotId" },
+        "version": { "$ref": "manifest.schema.json#/$defs/Version" }
+      },
+      "additionalProperties": false
+    },
+    "hire": { "$comment": "Hire, or null in a ping: see oneOf.", "type": ["object", "null"] },
+    "token": { "$comment": "HireToken, or null in a ping: see oneOf.", "type": ["object", "null"] },
+    "data": { "type": "object" }
+  },
+  "additionalProperties": false,
+  "discriminator": { "propertyName": "type" },
+  "oneOf": [
+    { "properties": { "type": { "const": "hire.sync" }, "hire": { "$ref": "#/$defs/Hire" }, "token": { "$ref": "#/$defs/Token" }, "data": { "$ref": "#/$defs/HireSyncData" } } },
+    { "properties": { "type": { "const": "message.created" }, "hire": { "$ref": "#/$defs/Hire" }, "token": { "$ref": "#/$defs/Token" }, "data": { "$ref": "#/$defs/MessageCreatedData" } } },
+    { "properties": { "type": { "const": "card.action" }, "hire": { "$ref": "#/$defs/Hire" }, "token": { "$ref": "#/$defs/Token" }, "data": { "$ref": "#/$defs/CardActionData" } } },
+    { "properties": { "type": { "const": "action.resolved" }, "hire": { "$ref": "#/$defs/Hire" }, "token": { "$ref": "#/$defs/Token" }, "data": { "$ref": "#/$defs/ActionResolvedData" } } },
+    { "properties": { "type": { "const": "schedule.due" }, "hire": { "$ref": "#/$defs/Hire" }, "token": { "$ref": "#/$defs/Token" }, "data": { "$ref": "#/$defs/ScheduleDueData" } } },
+    { "properties": { "type": { "const": "view.query" }, "hire": { "$ref": "#/$defs/Hire" }, "token": { "$ref": "#/$defs/Token" }, "data": { "$ref": "#/$defs/ViewQueryData" } } },
+    { "properties": { "type": { "const": "view.action" }, "hire": { "$ref": "#/$defs/Hire" }, "token": { "$ref": "#/$defs/Token" }, "data": { "$ref": "#/$defs/ViewActionData" } } },
+    {
+      "$comment": "A ping is about the bot, not a hire.",
+      "properties": { "type": { "const": "ping" }, "hire": { "type": "null" }, "token": { "type": "null" }, "data": { "$ref": "#/$defs/PingData" } }
+    }
+  ],
+  "$defs": {
+    "Hire": { "$ref": "bot-api.schema.json#/$defs/Hire" },
+    "Token": { "$ref": "bot-api.schema.json#/$defs/HireToken" },
+    "EventId": { "description": "evt_ and 1 to 64 letters or digits", "type": "string", "pattern": "^evt_[0-9A-Za-z]{1,64}$" },
+    "MessageId": { "description": "msg_ and 1 to 64 letters or digits", "type": "string", "pattern": "^msg_[0-9A-Za-z]{1,64}$" },
+    "FileId": { "description": "file_ and 1 to 64 letters or digits", "type": "string", "pattern": "^file_[0-9A-Za-z]{1,64}$" },
+    "RunId": { "description": "run_ and 1 to 64 letters or digits", "type": "string", "pattern": "^run_[0-9A-Za-z]{1,64}$" },
+    "File": {
+      "type": "object",
+      "required": ["id", "name", "mime", "size", "url"],
+      "properties": {
+        "id": { "$ref": "#/$defs/FileId" },
+        "name": { "type": "string", "minLength": 1 },
+        "mime": {
+          "description": "a media type such as text/plain, optionally with parameters (; charset=utf-8)",
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._+-]+/[A-Za-z0-9._+-]+( *;.*)?$"
+        },
+        "size": { "type": "integer", "minimum": 0 },
+        "url": { "$ref": "manifest.schema.json#/$defs/Url" }
+      },
+      "additionalProperties": false
+    },
+    "Message": {
+      "type": "object",
+      "required": ["id", "role", "text", "time"],
+      "properties": {
+        "id": { "$ref": "#/$defs/MessageId" },
+        "role": { "enum": ["owner", "bot"] },
+        "text": { "type": "string" },
+        "files": { "type": "array", "items": { "$ref": "#/$defs/File" } },
+        "channel": { "enum": ["web", "telegram"] },
+        "time": { "type": "string", "format": "date-time" }
+      },
+      "additionalProperties": false
+    },
+    "HireSyncData": {
+      "type": "object",
+      "required": ["reason"],
+      "properties": {
+        "reason": { "$ref": "#/$defs/HireSyncReason" }
+      },
+      "additionalProperties": false
+    },
+    "HireSyncReason": {
+      "$comment": "Additive (section 10): parseEvent accepts a reason this list does not have.",
+      "enum": ["created", "config", "autonomy", "schedule", "paused", "resumed", "ended", "connection", "version", "owner", "resync"]
+    },
+    "MessageCreatedData": {
+      "type": "object",
+      "required": ["message", "history"],
+      "properties": {
+        "message": { "$ref": "#/$defs/Message" },
+        "history": { "type": "array", "maxItems": 100, "items": { "$ref": "#/$defs/Message" } }
+      },
+      "additionalProperties": false
+    },
+    "CardActionData": {
+      "type": "object",
+      "required": ["message_id", "card_id", "button_id"],
+      "properties": {
+        "message_id": { "$ref": "#/$defs/MessageId" },
+        "card_id": { "$ref": "bot-events.schema.json#/$defs/CardId" },
+        "button_id": { "$ref": "manifest.schema.json#/$defs/Id" },
+        "value": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "ActionResolvedData": {
+      "type": "object",
+      "required": ["action"],
+      "properties": {
+        "action": { "$ref": "bot-api.schema.json#/$defs/Action" }
+      },
+      "additionalProperties": false
+    },
+    "ScheduleDueData": {
+      "type": "object",
+      "required": ["run_id", "option", "due_at", "manual", "missed"],
+      "properties": {
+        "run_id": { "$ref": "#/$defs/RunId" },
+        "option": {
+          "$comment": "null for Run now on a bot without schedule options. if/then/else rather than anyOf, so a wrong value gets one error.",
+          "if": { "type": "string" },
+          "then": { "$ref": "manifest.schema.json#/$defs/Id" },
+          "else": { "type": "null" }
+        },
+        "due_at": { "type": "string", "format": "date-time" },
+        "manual": { "type": "boolean" },
+        "missed": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "ViewQueryData": {
+      "type": "object",
+      "required": ["view", "filters", "search", "sort", "cursor", "limit"],
+      "properties": {
+        "view": { "$ref": "manifest.schema.json#/$defs/Id" },
+        "filters": {
+          "type": "object",
+          "propertyNames": { "$ref": "manifest.schema.json#/$defs/Id" },
+          "additionalProperties": { "type": "string" }
+        },
+        "search": { "type": "string" },
+        "sort": {
+          "type": ["object", "null"],
+          "required": ["column", "direction"],
+          "properties": {
+            "column": { "$ref": "manifest.schema.json#/$defs/Id" },
+            "direction": { "enum": ["asc", "desc"] }
+          },
+          "additionalProperties": false
+        },
+        "cursor": { "type": ["string", "null"] },
+        "limit": { "type": "integer", "minimum": 1, "maximum": 200 }
+      },
+      "additionalProperties": false
+    },
+    "ViewActionData": {
+      "type": "object",
+      "required": ["view", "row_id", "action_id"],
+      "properties": {
+        "view": { "$ref": "manifest.schema.json#/$defs/Id" },
+        "row_id": { "type": "string", "minLength": 1 },
+        "action_id": { "$ref": "manifest.schema.json#/$defs/Id" }
+      },
+      "additionalProperties": false
+    },
+    "PingData": { "type": "object", "additionalProperties": false }
+  }
+}

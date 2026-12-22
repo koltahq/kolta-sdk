@@ -1,0 +1,655 @@
+{
+  "protocol": "kolta.bot/v1",
+  "bot": {
+    "id": "remi",
+    "version": "2.0.1"
+  },
+  "listing": {
+    "name": "Remi",
+    "role": {
+      "vi": "Trợ lý tuyển dụng",
+      "en": "Recruiting assistant"
+    },
+    "category": "recruiting",
+    "tagline": {
+      "vi": "Tìm và sàng lọc ứng viên mỗi sáng, bạn chỉ việc chọn",
+      "en": "Finds and screens candidates every morning; you just pick"
+    },
+    "description": {
+      "vi": "Remi tìm ứng viên trên LinkedIn cho vị trí bạn tuyển, chấm độ khớp với tiêu chí của bạn và gửi bạn danh sách mỗi sáng. Thư mời đi từ email của bạn, trong giới hạn mỗi ngày bạn đặt.",
+      "en": "Remi searches LinkedIn for the role you are hiring for, scores each candidate against your criteria and sends you a shortlist every morning. Invites go out from your email, within the daily cap you set."
+    },
+    "avatar": {
+      "emoji": "🧭",
+      "color": "#8B5CF6"
+    },
+    "skills": [
+      {
+        "vi": "Tìm ứng viên trên LinkedIn",
+        "en": "Search LinkedIn"
+      },
+      {
+        "vi": "Chấm độ khớp với tiêu chí",
+        "en": "Score candidates against your criteria"
+      },
+      {
+        "vi": "Gửi thư mời phỏng vấn",
+        "en": "Send interview invites"
+      }
+    ],
+    "how_it_works": [
+      {
+        "title": {
+          "vi": "Mô tả vị trí",
+          "en": "Describe the role"
+        },
+        "body": {
+          "vi": "Vị trí, cấp bậc và kỹ năng bắt buộc.",
+          "en": "Title, seniority and must-have skills."
+        }
+      },
+      {
+        "title": {
+          "vi": "Kết nối LinkedIn và email",
+          "en": "Connect LinkedIn and email"
+        },
+        "body": {
+          "vi": "Remi chỉ đọc hồ sơ công khai và gửi thư bằng email bạn kết nối.",
+          "en": "Remi only reads public profiles and sends mail from the account you connect."
+        }
+      },
+      {
+        "title": {
+          "vi": "Nhận danh sách mỗi sáng",
+          "en": "Get a shortlist every morning"
+        },
+        "body": {
+          "vi": "Bạn chọn ứng viên, Remi lo phần còn lại.",
+          "en": "You pick the candidates; Remi handles the rest."
+        }
+      }
+    ],
+    "faq": [
+      {
+        "q": {
+          "vi": "Remi có tự gửi thư cho ứng viên không?",
+          "en": "Does Remi email candidates by itself?"
+        },
+        "a": {
+          "vi": "Chỉ khi bạn chọn \"Remi tự gửi\", và không quá số thư mỗi ngày bạn đặt.",
+          "en": "Only if you choose \"Remi sends them\", and never more than your daily cap."
+        }
+      }
+    ],
+    "changelog": {
+      "vi": "2.0.1: chấm đúng các kỹ năng viết tắt (k8s, pg).",
+      "en": "2.0.1: scores abbreviated skills (k8s, pg) correctly."
+    }
+  },
+  "setup": {
+    "questions": [
+      {
+        "id": "role_title",
+        "type": "text",
+        "label": {
+          "vi": "Vị trí đang tuyển",
+          "en": "Role you are hiring for"
+        },
+        "help": {
+          "vi": "Ví dụ: Senior Backend Engineer",
+          "en": "For example: Senior Backend Engineer"
+        },
+        "required": true
+      },
+      {
+        "id": "seniority",
+        "type": "single",
+        "label": {
+          "vi": "Cấp bậc",
+          "en": "Seniority"
+        },
+        "options": [
+          {
+            "value": "junior",
+            "label": "Junior"
+          },
+          {
+            "value": "mid",
+            "label": "Mid"
+          },
+          {
+            "value": "senior",
+            "label": "Senior"
+          }
+        ],
+        "default": "mid",
+        "required": true
+      },
+      {
+        "id": "skills",
+        "type": "multi",
+        "label": {
+          "vi": "Kỹ năng bắt buộc",
+          "en": "Must-have skills"
+        },
+        "options": [
+          {
+            "value": "go",
+            "label": "Go"
+          },
+          {
+            "value": "kubernetes",
+            "label": "Kubernetes"
+          },
+          {
+            "value": "grpc",
+            "label": "gRPC"
+          },
+          {
+            "value": "postgres",
+            "label": "PostgreSQL"
+          },
+          {
+            "value": "react",
+            "label": "React"
+          }
+        ],
+        "default": []
+      },
+      {
+        "id": "min_score",
+        "type": "number",
+        "label": {
+          "vi": "Điểm khớp tối thiểu",
+          "en": "Minimum match score"
+        },
+        "min": 0,
+        "max": 100,
+        "default": 70
+      },
+      {
+        "id": "outreach",
+        "type": "single",
+        "label": {
+          "vi": "Thư mời gửi ứng viên",
+          "en": "Invites to candidates"
+        },
+        "options": [
+          {
+            "value": "auto",
+            "label": {
+              "vi": "Remi tự gửi, trong giới hạn",
+              "en": "Remi sends them, within a cap"
+            }
+          },
+          {
+            "value": "ask",
+            "label": {
+              "vi": "Luôn hỏi tôi trước",
+              "en": "Always ask me first"
+            }
+          }
+        ],
+        "default": "ask",
+        "required": true
+      },
+      {
+        "id": "daily_outreach",
+        "type": "number",
+        "label": {
+          "vi": "Tối đa bao nhiêu thư mời mỗi ngày?",
+          "en": "At most how many invites a day?"
+        },
+        "min": 1,
+        "max": 30,
+        "integer": true,
+        "default": 10,
+        "required": true,
+        "show_if": {
+          "question": "outreach",
+          "in": [
+            "auto"
+          ]
+        }
+      },
+      {
+        "id": "show_salary",
+        "type": "toggle",
+        "label": {
+          "vi": "Ghi khoảng lương trong thư mời",
+          "en": "Mention the salary range in invites"
+        },
+        "default": false
+      }
+    ],
+    "autonomy": {
+      "max": 4,
+      "default": 2
+    },
+    "rules": [
+      {
+        "if": {
+          "question": "daily_outreach"
+        },
+        "then": {
+          "limit": {
+            "action": "send_outreach",
+            "per": "day",
+            "max_from": "daily_outreach"
+          }
+        }
+      },
+      {
+        "if": {
+          "question": "outreach",
+          "in": [
+            "auto"
+          ]
+        },
+        "then": {
+          "limit": {
+            "action": "send_outreach",
+            "per": "week",
+            "max": 60
+          }
+        }
+      },
+      {
+        "if": {
+          "question": "outreach",
+          "in": [
+            "ask"
+          ]
+        },
+        "then": {
+          "reclass": {
+            "action": "send_outreach",
+            "class": "always_ask"
+          }
+        }
+      }
+    ]
+  },
+  "connections": [
+    {
+      "id": "linkedin",
+      "title": "LinkedIn",
+      "connectors": [
+        "linkedin"
+      ],
+      "required": true
+    },
+    {
+      "id": "email",
+      "title": {
+        "vi": "Email gửi thư mời",
+        "en": "Email for invites"
+      },
+      "connectors": [
+        "gmail",
+        "outlook-mail"
+      ],
+      "required": true
+    }
+  ],
+  "actions": [
+    {
+      "id": "search_candidates",
+      "title": {
+        "vi": "Tìm ứng viên trên LinkedIn",
+        "en": "Search LinkedIn"
+      },
+      "class": "read",
+      "via": {
+        "connection": "linkedin",
+        "tool": "people.search"
+      },
+      "params": [
+        {
+          "name": "keywords",
+          "label": {
+            "vi": "Từ khoá",
+            "en": "Keywords"
+          },
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "location",
+          "label": {
+            "vi": "Nơi làm việc",
+            "en": "Location"
+          },
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "id": "shortlist",
+      "title": {
+        "vi": "Thêm vào danh sách ngắn",
+        "en": "Add to the shortlist"
+      },
+      "class": "draft",
+      "via": "bot",
+      "params": [
+        {
+          "name": "candidate",
+          "label": {
+            "vi": "Ứng viên",
+            "en": "Candidate"
+          },
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "note",
+          "label": {
+            "vi": "Ghi chú",
+            "en": "Note"
+          },
+          "type": "longtext",
+          "editable": true
+        }
+      ]
+    },
+    {
+      "id": "send_outreach",
+      "title": {
+        "vi": "Gửi thư mời phỏng vấn",
+        "en": "Send an interview invite"
+      },
+      "class": "spend_or_send",
+      "via": {
+        "connection": "email",
+        "tool": "send_message"
+      },
+      "params": [
+        {
+          "name": "to",
+          "label": {
+            "vi": "Gửi tới",
+            "en": "To"
+          },
+          "type": "list",
+          "required": true
+        },
+        {
+          "name": "subject",
+          "label": {
+            "vi": "Tiêu đề",
+            "en": "Subject"
+          },
+          "type": "text",
+          "editable": true,
+          "required": true
+        },
+        {
+          "name": "body",
+          "label": {
+            "vi": "Nội dung",
+            "en": "Message"
+          },
+          "type": "longtext",
+          "editable": true,
+          "required": true
+        }
+      ],
+      "limit": {
+        "per": "day",
+        "max": 30
+      },
+      "expires_in_s": 86400
+    },
+    {
+      "id": "post_job",
+      "title": {
+        "vi": "Đăng tin tuyển dụng có phí",
+        "en": "Post a paid job ad"
+      },
+      "class": "spend_or_send",
+      "via": "bot",
+      "params": [
+        {
+          "name": "board",
+          "label": {
+            "vi": "Trang tuyển dụng",
+            "en": "Job board"
+          },
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "budget",
+          "label": {
+            "vi": "Ngân sách (VND)",
+            "en": "Budget (VND)"
+          },
+          "type": "money",
+          "editable": true,
+          "required": true
+        }
+      ],
+      "limit": {
+        "per": "month",
+        "max": 5000000,
+        "unit": "amount",
+        "amount_param": "budget"
+      },
+      "expires_in_s": 172800
+    }
+  ],
+  "schedule": {
+    "trigger": "schedule",
+    "options": [
+      {
+        "id": "weekday_morning",
+        "label": {
+          "vi": "8:00 các ngày trong tuần",
+          "en": "8:00 on weekdays"
+        },
+        "cron": [
+          "0 8 * * MON-FRI"
+        ]
+      },
+      {
+        "id": "twice_daily",
+        "label": {
+          "vi": "8:00 và 13:30 các ngày trong tuần",
+          "en": "8:00 and 13:30 on weekdays"
+        },
+        "cron": [
+          "0 8 * * 1-5",
+          "30 13 * * 1-5"
+        ]
+      }
+    ],
+    "default": "weekday_morning",
+    "editable": true
+  },
+  "ui": {
+    "suggestions": [
+      {
+        "vi": "Tìm thêm ứng viên Go ở Hà Nội",
+        "en": "Find more Go candidates in Hanoi"
+      },
+      {
+        "vi": "Ai đã trả lời thư mời?",
+        "en": "Who replied to the invites?"
+      }
+    ],
+    "stats": [
+      {
+        "id": "screened",
+        "label": {
+          "vi": "Hồ sơ đã sàng lọc",
+          "en": "Profiles screened"
+        }
+      },
+      {
+        "id": "interviews",
+        "label": {
+          "vi": "Buổi phỏng vấn đã hẹn",
+          "en": "Interviews booked"
+        }
+      }
+    ],
+    "views": [
+      {
+        "id": "candidates",
+        "title": {
+          "vi": "Ứng viên",
+          "en": "Candidates"
+        },
+        "kpis": [
+          {
+            "id": "new_today",
+            "label": {
+              "vi": "Mới hôm nay",
+              "en": "New today"
+            }
+          },
+          {
+            "id": "replied",
+            "label": {
+              "vi": "Đã trả lời",
+              "en": "Replied"
+            }
+          }
+        ],
+        "filters": [
+          {
+            "id": "stage",
+            "label": {
+              "vi": "Giai đoạn",
+              "en": "Stage"
+            },
+            "type": "select",
+            "options": [
+              {
+                "value": "found",
+                "label": {
+                  "vi": "Tìm thấy",
+                  "en": "Found"
+                }
+              },
+              {
+                "value": "screened",
+                "label": {
+                  "vi": "Đã sàng lọc",
+                  "en": "Screened"
+                }
+              },
+              {
+                "value": "invited",
+                "label": {
+                  "vi": "Đã mời",
+                  "en": "Invited"
+                }
+              },
+              {
+                "value": "interviewing",
+                "label": {
+                  "vi": "Đang phỏng vấn",
+                  "en": "Interviewing"
+                }
+              }
+            ]
+          }
+        ],
+        "search": true,
+        "columns": [
+          {
+            "id": "name",
+            "label": {
+              "vi": "Ứng viên",
+              "en": "Candidate"
+            },
+            "type": "person"
+          },
+          {
+            "id": "headline",
+            "label": {
+              "vi": "Vị trí hiện tại",
+              "en": "Current role"
+            },
+            "type": "text"
+          },
+          {
+            "id": "years",
+            "label": {
+              "vi": "Số năm kinh nghiệm",
+              "en": "Years of experience"
+            },
+            "type": "number",
+            "sortable": true
+          },
+          {
+            "id": "found_at",
+            "label": {
+              "vi": "Tìm thấy lúc",
+              "en": "Found"
+            },
+            "type": "datetime",
+            "sortable": true
+          },
+          {
+            "id": "stage",
+            "label": {
+              "vi": "Giai đoạn",
+              "en": "Stage"
+            },
+            "type": "badge"
+          },
+          {
+            "id": "fit",
+            "label": {
+              "vi": "Độ khớp",
+              "en": "Match"
+            },
+            "type": "score",
+            "sortable": true
+          },
+          {
+            "id": "profile",
+            "label": {
+              "vi": "Hồ sơ",
+              "en": "Profile"
+            },
+            "type": "link"
+          }
+        ],
+        "row_actions": [
+          {
+            "id": "invite",
+            "label": {
+              "vi": "Mời phỏng vấn",
+              "en": "Invite"
+            },
+            "style": "primary"
+          },
+          {
+            "id": "shortlist",
+            "label": {
+              "vi": "Thêm vào danh sách",
+              "en": "Shortlist"
+            },
+            "style": "default"
+          },
+          {
+            "id": "reject",
+            "label": {
+              "vi": "Loại",
+              "en": "Reject"
+            },
+            "style": "danger"
+          }
+        ]
+      }
+    ]
+  },
+  "service": {
+    "history": 30,
+    "turn_timeout_s": 600
+  }
+}

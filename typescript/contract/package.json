@@ -1,0 +1,71 @@
+{
+  "name": "@koltahq/contract",
+  "version": "0.1.0",
+  "description": "The kolta.bot/v1 protocol in machine-readable form: JSON Schemas, types, validators, readers and ML-DSA-65 signatures.",
+  "homepage": "https://github.com/koltahq/kolta-sdk#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/koltahq/kolta-sdk.git",
+    "directory": "typescript/contract"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=24.7"
+  },
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./gate": "./src/gate.ts",
+    "./signature": "./src/signature.ts",
+    "./receive": "./src/receive.ts",
+    "./cron": "./src/cron.ts",
+    "./fixtures": "./src/fixtures.ts",
+    "./schema/*": "./schema/*",
+    "./fixtures/*": "./fixtures/*"
+  },
+  "files": [
+    "dist",
+    "schema",
+    "fixtures"
+  ],
+  "scripts": {
+    "build": "node ../build.mjs",
+    "test": "vitest run --maxWorkers=2",
+    "types:check": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1"
+  },
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./gate": {
+        "types": "./dist/gate.d.ts",
+        "default": "./dist/gate.js"
+      },
+      "./signature": {
+        "types": "./dist/signature.d.ts",
+        "default": "./dist/signature.js"
+      },
+      "./receive": {
+        "types": "./dist/receive.d.ts",
+        "default": "./dist/receive.js"
+      },
+      "./cron": {
+        "types": "./dist/cron.d.ts",
+        "default": "./dist/cron.js"
+      },
+      "./fixtures": {
+        "types": "./dist/fixtures.d.ts",
+        "default": "./dist/fixtures.js"
+      },
+      "./schema/*": "./schema/*",
+      "./fixtures/*": "./fixtures/*"
+    }
+  }
+}

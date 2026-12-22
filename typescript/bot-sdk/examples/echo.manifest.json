@@ -1,0 +1,21 @@
+{
+  "protocol": "kolta.bot/v1",
+  "bot": { "id": "echo", "version": "0.1.0" },
+  "listing": {
+    "name": "Echo",
+    "role": "Bot mẫu",
+    "category": "sample",
+    "tagline": "Nhắc lại điều bạn nói",
+    "description": "Bot mẫu của @koltahq/bot-sdk: nhắc lại từng chữ, cho xem một thẻ khi bạn viết \"card\", đề xuất một hành động khi bạn viết \"act\", và mỗi sáng báo đã nhắc lại bao nhiêu tin nhắn (không có thì không báo)."
+  },
+  "actions": [
+    {
+      "id": "send_echo",
+      "title": "Nhắc lại tin nhắn",
+      "class": "draft",
+      "via": "bot",
+      "params": [{ "name": "text", "label": "Nội dung", "type": "text", "required": true }]
+    }
+  ],
+  "schedule": { "trigger": "schedule", "options": [{ "id": "daily", "label": "9:00 mỗi ngày", "cron": ["0 9 * * *"] }] }
+}

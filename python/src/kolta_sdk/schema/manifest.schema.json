@@ -1,0 +1,507 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kolta.bot/schema/v1/manifest.schema.json",
+  "title": "kolta.bot/v1 Manifest",
+  "type": "object",
+  "required": ["protocol", "bot", "listing"],
+  "properties": {
+    "$schema": { "description": "Ignored; lets an editor find this schema.", "type": "string" },
+    "protocol": { "const": "kolta.bot/v1" },
+    "bot": {
+      "type": "object",
+      "required": ["id", "version"],
+      "properties": {
+        "id": { "$ref": "#/$defs/BotId" },
+        "version": { "$ref": "#/$defs/Version" }
+      },
+      "additionalProperties": false
+    },
+    "listing": { "$ref": "#/$defs/Listing" },
+    "setup": { "$ref": "#/$defs/Setup" },
+    "connections": { "type": "array", "items": { "$ref": "#/$defs/Connection" } },
+    "actions": { "type": "array", "items": { "$ref": "#/$defs/Action" } },
+    "schedule": { "$ref": "#/$defs/Schedule" },
+    "ui": { "$ref": "#/$defs/Ui" },
+    "service": { "$ref": "#/$defs/Service" }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "Text": {
+      "description": "A string, or {vi, en?}.",
+      "$comment": "Uncapped. The Manifest's texts use the capped definitions below (section 3 Lengths); a view.action toast and an attention link's label use this one.",
+      "type": ["string", "object"],
+      "minLength": 1,
+      "required": ["vi"],
+      "properties": {
+        "vi": { "type": "string", "minLength": 1 },
+        "en": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    },
+    "Name": {
+      "$comment": "Section 3 Lengths, per language: listing.name.",
+      "$ref": "#/$defs/Text",
+      "type": ["string", "object"],
+      "maxLength": 40,
+      "properties": { "vi": { "type": "string", "maxLength": 40 }, "en": { "type": "string", "maxLength": 40 } }
+    },
+    "Role": {
+      "$comment": "Section 3 Lengths, per language: listing.role.",
+      "$ref": "#/$defs/Text",
+      "type": ["string", "object"],
+      "maxLength": 80,
+      "properties": { "vi": { "type": "string", "maxLength": 80 }, "en": { "type": "string", "maxLength": 80 } }
+    },
+    "Tagline": {
+      "$comment": "Section 3 Lengths, per language: listing.tagline.",
+      "$ref": "#/$defs/Text",
+      "type": ["string", "object"],
+      "maxLength": 160,
+      "properties": { "vi": { "type": "string", "maxLength": 160 }, "en": { "type": "string", "maxLength": 160 } }
+    },
+    "Description": {
+      "$comment": "Section 3 Lengths, per language: listing.description.",
+      "$ref": "#/$defs/Text",
+      "type": ["string", "object"],
+      "maxLength": 4000,
+      "properties": { "vi": { "type": "string", "maxLength": 4000 }, "en": { "type": "string", "maxLength": 4000 } }
+    },
+    "FaqAnswer": {
+      "$comment": "Section 3 Lengths, per language: an FAQ answer.",
+      "$ref": "#/$defs/Text",
+      "type": ["string", "object"],
+      "maxLength": 2000,
+      "properties": { "vi": { "type": "string", "maxLength": 2000 }, "en": { "type": "string", "maxLength": 2000 } }
+    },
+    "Help": {
+      "$comment": "Section 3 Lengths, per language: a question's help.",
+      "$ref": "#/$defs/Text",
+      "type": ["string", "object"],
+      "maxLength": 400,
+      "properties": { "vi": { "type": "string", "maxLength": 400 }, "en": { "type": "string", "maxLength": 400 } }
+    },
+    "Label": {
+      "$comment": "Section 3 Lengths, per language: every other text of the Manifest: titles, labels, skills, steps, options, FAQ questions, suggestions, the changelog.",
+      "$ref": "#/$defs/Text",
+      "type": ["string", "object"],
+      "maxLength": 200,
+      "properties": { "vi": { "type": "string", "maxLength": 200 }, "en": { "type": "string", "maxLength": 200 } }
+    },
+    "BotId": {
+      "description": "a lowercase letter, then 1 to 31 lowercase letters, digits or -",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,31}$"
+    },
+    "Id": {
+      "description": "a lowercase letter, then up to 47 lowercase letters, digits or _",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,47}$"
+    },
+    "ConnectorId": {
+      "description": "a lowercase letter, then 1 to 63 lowercase letters, digits or -",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,63}$"
+    },
+    "Version": {
+      "description": "MAJOR.MINOR.PATCH, numbers without leading zeros",
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "ActionClass": { "enum": ["read", "draft", "minor", "spend_or_send", "risky", "always_ask"] },
+    "Period": { "enum": ["day", "week", "month"] },
+    "Level": { "type": "integer", "minimum": 1, "maximum": 5 },
+    "Url": {
+      "description": "an http or https URL with a host and no user name or password",
+      "$comment": "The pattern is the portable part. Kolta's validators also check format http-url: new URL() accepts it, and no control characters.",
+      "type": "string",
+      "format": "http-url",
+      "pattern": "^[Hh][Tt][Tt][Pp][Ss]?://[^/?#@\\s]+([/?#]\\S*)?$"
+    },
+    "ButtonStyle": { "enum": ["primary", "default", "danger"] },
+    "AnswerValue": {
+      "type": ["string", "number", "boolean", "array"],
+      "items": { "type": "string" }
+    },
+    "ParamName": {
+      "description": "1 to 64 characters, no control characters",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f]*$"
+    },
+    "Condition": {
+      "description": "show_if: the question has an answer that is one of in (for a multi answer: any chosen value).",
+      "type": "object",
+      "required": ["question", "in"],
+      "properties": {
+        "question": { "$ref": "#/$defs/Id" },
+        "in": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": ["string", "number", "boolean"] }
+        }
+      },
+      "additionalProperties": false
+    },
+    "RuleCondition": {
+      "description": "A rule's if: the question has an answer and, when in is given, the answer is one of in.",
+      "type": "object",
+      "required": ["question"],
+      "properties": {
+        "question": { "$ref": "#/$defs/Id" },
+        "in": { "$ref": "#/$defs/Condition/properties/in" }
+      },
+      "additionalProperties": false
+    },
+    "Option": {
+      "type": "object",
+      "required": ["value", "label"],
+      "properties": {
+        "value": { "type": "string", "minLength": 1 },
+        "label": { "$ref": "#/$defs/Label" }
+      },
+      "additionalProperties": false
+    },
+    "Listing": {
+      "type": "object",
+      "required": ["name", "role", "category", "tagline", "description"],
+      "properties": {
+        "name": { "$ref": "#/$defs/Name" },
+        "role": { "$ref": "#/$defs/Role" },
+        "category": { "$ref": "#/$defs/Id" },
+        "tagline": { "$ref": "#/$defs/Tagline" },
+        "description": { "$ref": "#/$defs/Description" },
+        "avatar": {
+          "type": "object",
+          "required": ["emoji"],
+          "properties": {
+            "emoji": { "type": "string", "minLength": 1, "maxLength": 16 },
+            "color": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" }
+          },
+          "additionalProperties": false
+        },
+        "skills": { "type": "array", "items": { "$ref": "#/$defs/Label" } },
+        "how_it_works": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["title", "body"],
+            "properties": {
+              "title": { "$ref": "#/$defs/Label" },
+              "body": { "$ref": "#/$defs/Label" }
+            },
+            "additionalProperties": false
+          }
+        },
+        "faq": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["q", "a"],
+            "properties": {
+              "q": { "$ref": "#/$defs/Label" },
+              "a": { "$ref": "#/$defs/FaqAnswer" }
+            },
+            "additionalProperties": false
+          }
+        },
+        "changelog": { "$ref": "#/$defs/Label" }
+      },
+      "additionalProperties": false
+    },
+    "Setup": {
+      "type": "object",
+      "properties": {
+        "questions": { "type": "array", "items": { "$ref": "#/$defs/Question" } },
+        "autonomy": {
+          "type": "object",
+          "required": ["max", "default"],
+          "properties": {
+            "max": { "$ref": "#/$defs/Level" },
+            "default": { "$ref": "#/$defs/Level" }
+          },
+          "additionalProperties": false
+        },
+        "rules": { "type": "array", "items": { "$ref": "#/$defs/Rule" } }
+      },
+      "additionalProperties": false
+    },
+    "Question": {
+      "type": "object",
+      "required": ["id", "type", "label"],
+      "properties": {
+        "id": { "$ref": "#/$defs/Id" },
+        "type": { "enum": ["single", "multi", "text", "number", "toggle"] },
+        "label": { "$ref": "#/$defs/Label" },
+        "help": { "$ref": "#/$defs/Help" },
+        "options": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/Option" } },
+        "default": { "$ref": "#/$defs/AnswerValue" },
+        "required": { "type": "boolean" },
+        "show_if": { "$ref": "#/$defs/Condition" },
+        "min": { "type": "number" },
+        "max": { "type": "number" },
+        "integer": { "$comment": "Number questions only: the answer must be a whole number.", "type": "boolean" }
+      },
+      "additionalProperties": false,
+      "discriminator": { "propertyName": "type" },
+      "oneOf": [
+        {
+          "required": ["options"],
+          "properties": { "type": { "const": "single" }, "options": true, "default": { "type": "string" }, "min": false, "max": false, "integer": false }
+        },
+        {
+          "required": ["options"],
+          "properties": {
+            "type": { "const": "multi" },
+            "options": true,
+            "default": { "type": "array", "uniqueItems": true },
+            "min": false,
+            "max": false,
+            "integer": false
+          }
+        },
+        {
+          "properties": { "type": { "const": "text" }, "options": false, "default": { "type": "string" }, "min": false, "max": false, "integer": false }
+        },
+        {
+          "properties": {
+            "type": { "const": "number" },
+            "options": false,
+            "default": { "type": "number" },
+            "min": true,
+            "max": true,
+            "integer": true
+          }
+        },
+        {
+          "properties": { "type": { "const": "toggle" }, "options": false, "default": { "type": "boolean" }, "min": false, "max": false, "integer": false }
+        }
+      ]
+    },
+    "Rule": {
+      "type": "object",
+      "required": ["if", "then"],
+      "properties": {
+        "if": { "$ref": "#/$defs/RuleCondition" },
+        "then": {
+          "type": "object",
+          "minProperties": 1,
+          "properties": {
+            "autonomy": { "$ref": "#/$defs/Level" },
+            "reclass": {
+              "type": "object",
+              "required": ["action", "class"],
+              "properties": {
+                "action": { "$ref": "#/$defs/Id" },
+                "class": { "$ref": "#/$defs/ActionClass" }
+              },
+              "additionalProperties": false
+            },
+            "limit": {
+              "type": "object",
+              "required": ["action", "per"],
+              "properties": {
+                "action": { "$ref": "#/$defs/Id" },
+                "per": { "$ref": "#/$defs/Period" },
+                "max": { "type": "number", "minimum": 0 },
+                "max_from": { "$ref": "#/$defs/Id" }
+              },
+              "additionalProperties": false,
+              "oneOf": [
+                { "required": ["max"], "properties": { "max": true } },
+                { "required": ["max_from"], "properties": { "max_from": true } }
+              ]
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "Connection": {
+      "type": "object",
+      "required": ["id", "title", "connectors"],
+      "properties": {
+        "id": { "$ref": "#/$defs/Id" },
+        "title": { "$ref": "#/$defs/Label" },
+        "connectors": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/ConnectorId" }
+        },
+        "required": { "type": "boolean" },
+        "show_if": { "$ref": "#/$defs/Condition" }
+      },
+      "additionalProperties": false
+    },
+    "Action": {
+      "type": "object",
+      "required": ["id", "title", "class", "via"],
+      "properties": {
+        "id": { "$ref": "#/$defs/Id" },
+        "title": { "$ref": "#/$defs/Label" },
+        "class": { "$ref": "#/$defs/ActionClass" },
+        "via": {
+          "$comment": "if/then/else rather than anyOf, so a wrong value gets one error from the branch it meant.",
+          "if": { "type": "string" },
+          "then": { "const": "bot" },
+          "else": {
+            "type": "object",
+            "required": ["connection", "tool"],
+            "properties": {
+              "connection": { "$ref": "#/$defs/Id" },
+              "tool": { "type": "string", "pattern": "^[A-Za-z0-9_.-]{1,128}$" }
+            },
+            "additionalProperties": false
+          }
+        },
+        "params": { "type": "array", "items": { "$ref": "#/$defs/Param" } },
+        "limit": { "$ref": "#/$defs/ActionLimit" },
+        "expires_in_s": { "type": "integer", "minimum": 60, "maximum": 2592000 }
+      },
+      "additionalProperties": false,
+      "if": { "properties": { "class": { "const": "spend_or_send" } } },
+      "then": { "required": ["limit"], "properties": { "limit": true } }
+    },
+    "Param": {
+      "type": "object",
+      "required": ["name", "label", "type"],
+      "properties": {
+        "name": { "$ref": "#/$defs/ParamName" },
+        "label": { "$ref": "#/$defs/Label" },
+        "type": { "enum": ["text", "longtext", "number", "money", "datetime", "list", "boolean"] },
+        "editable": { "type": "boolean" },
+        "required": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "ActionLimit": {
+      "type": "object",
+      "required": ["per", "max"],
+      "properties": {
+        "per": { "$ref": "#/$defs/Period" },
+        "max": { "type": "number", "minimum": 0 },
+        "unit": { "enum": ["count", "amount"] },
+        "amount_param": { "$ref": "#/$defs/ParamName" }
+      },
+      "additionalProperties": false,
+      "$comment": "The count rules apply to unit count or no unit, so an unknown unit gets only its enum error.",
+      "if": { "required": ["unit"], "properties": { "unit": { "const": "amount" } } },
+      "then": { "required": ["amount_param"], "properties": { "amount_param": true } },
+      "else": {
+        "if": { "properties": { "unit": { "const": "count" } } },
+        "then": { "properties": { "max": { "type": "integer" }, "amount_param": false } }
+      }
+    },
+    "Schedule": {
+      "type": "object",
+      "required": ["trigger"],
+      "properties": {
+        "trigger": { "enum": ["schedule", "event", "on_demand"] },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "label", "cron"],
+            "properties": {
+              "id": { "$ref": "#/$defs/Id" },
+              "label": { "$ref": "#/$defs/Label" },
+              "cron": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+            },
+            "additionalProperties": false
+          }
+        },
+        "default": { "$ref": "#/$defs/Id" },
+        "editable": { "type": "boolean" }
+      },
+      "additionalProperties": false,
+      "$comment": "options, and so default, exist only with trigger schedule.",
+      "if": { "properties": { "trigger": { "const": "schedule" } } },
+      "then": { "required": ["options"], "properties": { "options": { "type": "array", "minItems": 1 } } },
+      "else": { "properties": { "options": false, "default": false } }
+    },
+    "Ui": {
+      "type": "object",
+      "properties": {
+        "suggestions": { "type": "array", "items": { "$ref": "#/$defs/Label" } },
+        "stats": { "type": "array", "items": { "$ref": "#/$defs/Labelled" } },
+        "views": { "type": "array", "items": { "$ref": "#/$defs/View" } }
+      },
+      "additionalProperties": false
+    },
+    "Labelled": {
+      "type": "object",
+      "required": ["id", "label"],
+      "properties": {
+        "id": { "$ref": "#/$defs/Id" },
+        "label": { "$ref": "#/$defs/Label" }
+      },
+      "additionalProperties": false
+    },
+    "View": {
+      "type": "object",
+      "required": ["id", "title", "columns"],
+      "properties": {
+        "id": { "$ref": "#/$defs/Id" },
+        "title": { "$ref": "#/$defs/Label" },
+        "kpis": { "type": "array", "maxItems": 6, "items": { "$ref": "#/$defs/Labelled" } },
+        "filters": {
+          "type": "array",
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "required": ["id", "label", "type", "options"],
+            "properties": {
+              "id": { "$ref": "#/$defs/Id" },
+              "label": { "$ref": "#/$defs/Label" },
+              "type": { "const": "select" },
+              "options": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/Option" } }
+            },
+            "additionalProperties": false
+          }
+        },
+        "search": { "type": "boolean" },
+        "columns": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": {
+            "type": "object",
+            "required": ["id", "label", "type"],
+            "properties": {
+              "id": { "$ref": "#/$defs/Id" },
+              "label": { "$ref": "#/$defs/Label" },
+              "type": { "enum": ["text", "number", "datetime", "badge", "score", "link", "person"] },
+              "sortable": { "$comment": "Section 3 Views: Kolta offers a sort only on a column that says so.", "type": "boolean" }
+            },
+            "additionalProperties": false
+          }
+        },
+        "row_actions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "label"],
+            "properties": {
+              "id": { "$ref": "#/$defs/Id" },
+              "label": { "$ref": "#/$defs/Label" },
+              "style": { "$ref": "#/$defs/ButtonStyle" }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "Service": {
+      "type": "object",
+      "properties": {
+        "history": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "turn_timeout_s": { "type": "integer", "minimum": 10, "maximum": 900 }
+      },
+      "additionalProperties": false
+    }
+  }
+}

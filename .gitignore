@@ -1,0 +1,13 @@
+node_modules/
+dist/
+*.tgz
+*.tsbuildinfo
+target/
+.venv/
+__pycache__/
+.*_cache/
+*.egg-info/
+.pnpm-install.lock/
+.env
+.DS_Store
+/.out/

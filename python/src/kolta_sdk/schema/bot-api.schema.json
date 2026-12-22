@@ -1,0 +1,468 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kolta.bot/schema/v1/bot-api.schema.json",
+  "title": "kolta.bot/v1 Bot API bodies",
+  "$defs": {
+    "HireId": { "description": "hire_ and 1 to 64 letters or digits", "type": "string", "pattern": "^hire_[0-9A-Za-z]{1,64}$" },
+    "ActionId": { "description": "act_ and 1 to 64 letters or digits", "type": "string", "pattern": "^act_[0-9A-Za-z]{1,64}$" },
+    "OwnerId": { "description": "own_ and 1 to 64 letters or digits", "type": "string", "pattern": "^own_[0-9A-Za-z]{1,64}$" },
+    "Params": {
+      "description": "Param names and values; a value may be any JSON, and params the Manifest does not declare are allowed.",
+      "type": "object",
+      "propertyNames": { "$ref": "manifest.schema.json#/$defs/ParamName" },
+      "additionalProperties": true
+    },
+    "Hire": {
+      "type": "object",
+      "required": [
+        "id",
+        "seq",
+        "status",
+        "version",
+        "autonomy",
+        "config",
+        "schedule",
+        "limits",
+        "connections",
+        "owner",
+        "created_at"
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/HireId" },
+        "seq": { "type": "integer", "minimum": 1 },
+        "status": { "enum": ["active", "paused", "ended"] },
+        "version": { "$ref": "manifest.schema.json#/$defs/Version" },
+        "autonomy": { "$ref": "manifest.schema.json#/$defs/Level" },
+        "config": {
+          "type": "object",
+          "propertyNames": { "$ref": "manifest.schema.json#/$defs/Id" },
+          "additionalProperties": { "$ref": "manifest.schema.json#/$defs/AnswerValue" }
+        },
+        "schedule": {
+          "type": ["object", "null"],
+          "required": ["option", "timezone"],
+          "properties": {
+            "option": { "$ref": "manifest.schema.json#/$defs/Id" },
+            "timezone": { "type": "string", "minLength": 1 }
+          },
+          "additionalProperties": false
+        },
+        "limits": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["action", "per", "max", "used"],
+            "properties": {
+              "action": { "$ref": "manifest.schema.json#/$defs/Id" },
+              "per": { "$ref": "manifest.schema.json#/$defs/Period" },
+              "max": { "type": "number", "minimum": 0 },
+              "used": { "type": "number", "minimum": 0 }
+            },
+            "additionalProperties": false
+          }
+        },
+        "connections": {
+          "type": "object",
+          "propertyNames": { "$ref": "manifest.schema.json#/$defs/Id" },
+          "additionalProperties": {
+            "type": "object",
+            "required": ["connector", "status"],
+            "properties": {
+              "connector": { "$comment": "A ConnectorId, or null exactly while missing (section 5): see if/then/else.", "type": ["string", "null"] },
+              "status": { "enum": ["connected", "expired", "missing"] }
+            },
+            "additionalProperties": false,
+            "if": { "properties": { "status": { "const": "missing" } } },
+            "then": { "properties": { "connector": { "type": "null" } } },
+            "else": { "properties": { "connector": { "$ref": "manifest.schema.json#/$defs/ConnectorId" } } }
+          }
+        },
+        "owner": {
+          "type": "object",
+          "required": ["id", "display_name", "locale", "timezone"],
+          "properties": {
+            "id": { "$ref": "#/$defs/OwnerId" },
+            "display_name": { "type": "string", "minLength": 1 },
+            "locale": { "enum": ["vi", "en"] },
+            "timezone": { "type": "string", "minLength": 1 }
+          },
+          "additionalProperties": false
+        },
+        "created_at": { "type": "string", "format": "date-time" }
+      },
+      "additionalProperties": false
+    },
+    "HireToken": {
+      "type": "object",
+      "required": ["value", "expires_at"],
+      "properties": {
+        "value": { "type": "string", "pattern": "^[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+$" },
+        "expires_at": { "type": "string", "format": "date-time" }
+      },
+      "additionalProperties": false
+    },
+    "HireList": {
+      "type": "object",
+      "required": ["hires", "next_cursor"],
+      "properties": {
+        "hires": { "type": "array", "items": { "$ref": "#/$defs/Hire" } },
+        "next_cursor": { "type": ["string", "null"] }
+      },
+      "additionalProperties": false
+    },
+    "EventBatch": {
+      "description": "POST /hires/{hire_id}/events body, and the inline JSON answer to an event.",
+      "type": "object",
+      "required": ["events"],
+      "properties": {
+        "events": { "type": "array", "items": { "$ref": "bot-events.schema.json" } }
+      },
+      "additionalProperties": false
+    },
+    "ActionRequest": {
+      "type": "object",
+      "required": ["idempotency_key", "action", "params"],
+      "properties": {
+        "idempotency_key": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "action": { "$ref": "manifest.schema.json#/$defs/Id" },
+        "params": { "$ref": "#/$defs/Params" },
+        "note": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "ActionResponse": {
+      "type": "object",
+      "required": ["action_id", "decision", "reason", "expires_at"],
+      "properties": {
+        "action_id": { "$comment": "An ActionId, or null when nothing was recorded: see oneOf.", "type": ["string", "null"] },
+        "decision": { "enum": ["run", "ask", "deny"] },
+        "reason": { "$comment": "The values allowed depend on decision: see oneOf.", "type": "string" },
+        "expires_at": { "$comment": "Set only for ask: see oneOf.", "type": ["string", "null"] }
+      },
+      "additionalProperties": false,
+      "discriminator": { "propertyName": "decision" },
+      "oneOf": [
+        {
+          "properties": {
+            "decision": { "const": "run" },
+            "reason": { "$ref": "#/$defs/RunReason" },
+            "action_id": { "$ref": "#/$defs/ActionId" },
+            "expires_at": { "type": "null" }
+          }
+        },
+        {
+          "properties": {
+            "decision": { "const": "ask" },
+            "reason": { "$ref": "#/$defs/AskReason" },
+            "action_id": { "$ref": "#/$defs/ActionId" },
+            "expires_at": { "type": "string", "format": "date-time" }
+          }
+        },
+        {
+          "$comment": "action_id is null exactly when nothing was recorded. A reason this version does not know (parse* only) may come with either.",
+          "properties": {
+            "decision": { "const": "deny" },
+            "reason": { "$ref": "#/$defs/DenyReason" },
+            "expires_at": { "type": "null" }
+          },
+          "allOf": [
+            {
+              "if": { "properties": { "reason": { "enum": ["unknown_action", "invalid_params"] } } },
+              "then": { "properties": { "action_id": { "type": "null" } } }
+            },
+            {
+              "if": { "properties": { "reason": { "enum": ["hire_paused", "hire_ended", "connection_missing"] } } },
+              "then": { "properties": { "action_id": { "$ref": "#/$defs/ActionId" } } }
+            }
+          ]
+        }
+      ]
+    },
+    "RunReason": {
+      "$comment": "Additive (section 10), like AskReason and DenyReason: parse* accepts a reason these lists do not have.",
+      "enum": ["allowed"]
+    },
+    "AskReason": { "enum": ["needs_level_2", "needs_level_3", "needs_level_4", "needs_level_5", "over_limit", "always_ask"] },
+    "DenyReason": { "enum": ["hire_paused", "hire_ended", "unknown_action", "invalid_params", "connection_missing"] },
+    "ActionResultAccepted": {
+      "description": "The answer to POST /actions/{action_id}/result.",
+      "type": "object",
+      "required": ["ok"],
+      "properties": { "ok": { "const": true } },
+      "additionalProperties": false
+    },
+    "EventsAccepted": {
+      "description": "The answer to POST /hires/{hire_id}/events.",
+      "type": "object",
+      "required": ["accepted"],
+      "properties": { "accepted": { "type": "integer", "minimum": 0 } },
+      "additionalProperties": false
+    },
+    "ActionResult": {
+      "description": "POST /actions/{action_id}/result body.",
+      "type": "object",
+      "required": ["status", "summary"],
+      "properties": {
+        "status": { "enum": ["done", "failed"] },
+        "summary": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "Action": {
+      "description": "The decision on an action (section 7.3), sent in action.resolved.",
+      "type": "object",
+      "required": ["id", "action", "status", "params", "edited", "decided_by", "decided_at", "result"],
+      "properties": {
+        "id": { "$ref": "#/$defs/ActionId" },
+        "action": { "$ref": "manifest.schema.json#/$defs/Id" },
+        "status": { "enum": ["approved", "denied", "expired", "cancelled", "done", "failed"] },
+        "params": { "$ref": "#/$defs/Params" },
+        "edited": { "type": "array", "uniqueItems": true, "items": { "$ref": "manifest.schema.json#/$defs/ParamName" } },
+        "decided_by": { "enum": ["owner", "auto", "system"] },
+        "decided_at": { "type": "string", "format": "date-time" },
+        "result": { "$comment": "Filled when Kolta executed it (section 7.3): the tool result on done, an ActionFailure on failed; null otherwise." }
+      },
+      "additionalProperties": false,
+      "$comment": "A failed action with a result is a connection action Kolta ran: Kolta never fills the result of a via bot action.",
+      "if": { "properties": { "status": { "const": "failed" } } },
+      "then": { "properties": { "result": { "if": { "type": "null" }, "else": { "$ref": "#/$defs/ActionFailure" } } } }
+    },
+    "ActionFailure": {
+      "description": "The result of a failed connection action (section 7.3).",
+      "type": "object",
+      "required": ["error", "outcome"],
+      "properties": {
+        "error": { "type": "string" },
+        "outcome": { "$ref": "#/$defs/GatewayFailed/properties/outcome" },
+        "detail": { "$comment": "A short description (section 7.3).", "type": "string" },
+        "result": { "$comment": "The tool's own explanation, when the tool itself reported the error (section 7.3). Any JSON." }
+      },
+      "additionalProperties": false
+    },
+    "ViewQueryAnswer": {
+      "type": "object",
+      "required": ["rows"],
+      "properties": {
+        "kpis": {
+          "type": "object",
+          "propertyNames": { "$ref": "manifest.schema.json#/$defs/Id" },
+          "additionalProperties": { "type": ["number", "string"] }
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "cells"],
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "cells": {
+                "type": "object",
+                "propertyNames": { "$ref": "manifest.schema.json#/$defs/Id" },
+                "additionalProperties": { "$ref": "#/$defs/Cell" }
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "next_cursor": { "$comment": "Absent or null: there is no more.", "type": ["string", "null"] },
+        "total": { "type": "integer", "minimum": 0 },
+        "as_of": { "$comment": "RFC 3339: when the bot last refreshed this data (section 5.2).", "type": "string", "format": "date-time" }
+      },
+      "additionalProperties": false
+    },
+    "Cell": {
+      "description": "null, a string, a number, a badge {text, tone}, a link {url, label} or a person {name, subtitle?, avatar?}",
+      "$comment": "The column's type decides which shape: checkViewQueryAnswer checks that against the Manifest, with the *Cell definitions below. No keyword but anyOf here: toErrors relies on it.",
+      "anyOf": [
+        { "type": "null" },
+        { "type": "string" },
+        { "type": "number" },
+        { "$ref": "#/$defs/BadgeCell" },
+        { "$ref": "#/$defs/LinkCell" },
+        { "$ref": "#/$defs/PersonCell" }
+      ]
+    },
+    "TextCell": { "type": "string" },
+    "NumberCell": { "type": "number" },
+    "DatetimeCell": { "type": "string", "format": "date-time" },
+    "ScoreCell": { "type": "number", "minimum": 0, "maximum": 100 },
+    "BadgeCell": {
+      "type": "object",
+      "required": ["text", "tone"],
+      "properties": {
+        "text": { "type": "string", "minLength": 1 },
+        "tone": { "$ref": "bot-events.schema.json#/$defs/Tone" }
+      },
+      "additionalProperties": false
+    },
+    "LinkCell": {
+      "type": "object",
+      "required": ["url", "label"],
+      "properties": {
+        "url": { "$ref": "manifest.schema.json#/$defs/Url" },
+        "label": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    },
+    "PersonCell": {
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "subtitle": { "type": "string" },
+        "avatar": { "$ref": "bot-events.schema.json#/$defs/Card/properties/avatar" }
+      },
+      "additionalProperties": false
+    },
+    "ViewActionAnswer": {
+      "type": "object",
+      "properties": {
+        "refresh": { "type": "boolean" },
+        "toast": { "$ref": "manifest.schema.json#/$defs/Text" },
+        "events": { "type": "array", "items": { "$ref": "bot-events.schema.json" } }
+      },
+      "additionalProperties": false
+    },
+    "FileUploaded": {
+      "type": "object",
+      "required": ["file_id"],
+      "properties": { "file_id": { "$ref": "events.schema.json#/$defs/FileId" } },
+      "additionalProperties": false
+    },
+    "Me": {
+      "type": "object",
+      "required": ["id", "versions", "service_url"],
+      "properties": {
+        "id": { "$ref": "manifest.schema.json#/$defs/BotId" },
+        "versions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["version", "state"],
+            "properties": {
+              "version": { "$ref": "manifest.schema.json#/$defs/Version" },
+              "state": { "$ref": "#/$defs/VersionState" }
+            },
+            "additionalProperties": false
+          }
+        },
+        "service_url": { "$ref": "manifest.schema.json#/$defs/Url" }
+      },
+      "additionalProperties": false
+    },
+    "VersionState": {
+      "$comment": "Additive (section 10): parseMe accepts a state this list does not have.",
+      "enum": ["draft", "published", "retired"]
+    },
+    "ErrorBody": {
+      "type": "object",
+      "required": ["error"],
+      "properties": {
+        "error": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,63}$" },
+        "message": { "type": "string" },
+        "at": { "type": "string", "pattern": "^(/([^~/]|~[01])*)*$" }
+      },
+      "additionalProperties": false
+    },
+    "PublicJwk": {
+      "description": "Section 4, Keys: an ML-DSA-65 public key",
+      "type": "object",
+      "required": ["kty", "alg", "pub", "kid"],
+      "properties": {
+        "kty": { "const": "AKP" },
+        "alg": { "const": "ML-DSA-65" },
+        "pub": { "description": "The 1952-byte public key", "type": "string", "pattern": "^[A-Za-z0-9_-]{2603}$" },
+        "kid": { "$ref": "#/$defs/Kid" }
+      },
+      "additionalProperties": false
+    },
+    "Kid": {
+      "description": "1 to 128 visible ASCII characters, the grammar of the Kolta-Key-Id header",
+      "type": "string",
+      "pattern": "^[\\x21-\\x7e]{1,128}$"
+    },
+    "Jwks": {
+      "description": "GET <kolta>/.well-known/jwks.json",
+      "type": "object",
+      "required": ["keys"],
+      "properties": { "keys": { "type": "array", "items": { "$ref": "#/$defs/PublicJwk" } } },
+      "additionalProperties": false
+    },
+    "GatewayCallRequest": {
+      "description": "POST <gateway>/v1/call body (section 9), sent with the hire token as Bearer.",
+      "type": "object",
+      "required": ["connection", "tool", "arguments", "idempotency_key"],
+      "properties": {
+        "connection": { "$ref": "manifest.schema.json#/$defs/Id" },
+        "tool": { "$ref": "manifest.schema.json#/$defs/Action/properties/via/else/properties/tool" },
+        "arguments": { "$ref": "#/$defs/Params" },
+        "idempotency_key": {
+          "$comment": "The gateway's own limit, tighter than ActionRequest's: it answers 400 to anything else.",
+          "description": "1 to 128 characters, none of them a control character",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F]*$"
+        },
+        "note": {
+          "$comment": "Shown as the bot's words on the approval card. The gateway answers 400 to a longer note or another control character.",
+          "description": "text without control characters other than line breaks and tabs",
+          "type": "string",
+          "maxLength": 2000,
+          "pattern": "^[^\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F\\u007F-\\u009F]*$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "GatewayCallAnswer": {
+      "$comment": "The answer to POST <gateway>/v1/call (section 9), by status: 200 done, 502 failed, 202 pending_approval, 403 denied. A 409 (connection_missing, connection_expired) is an ErrorBody.",
+      "type": "object",
+      "discriminator": { "propertyName": "status" },
+      "oneOf": [
+        { "$ref": "#/$defs/GatewayDone" },
+        { "$ref": "#/$defs/GatewayFailed" },
+        { "$ref": "#/$defs/GatewayPendingApproval" },
+        { "$ref": "#/$defs/GatewayDenied" }
+      ]
+    },
+    "GatewayDone": {
+      "type": "object",
+      "required": ["status", "result"],
+      "properties": {
+        "status": { "const": "done" },
+        "result": { "$comment": "The MCP tool result as the connector gave it: any JSON." }
+      },
+      "additionalProperties": false
+    },
+    "GatewayFailed": {
+      "type": "object",
+      "required": ["status", "error", "outcome"],
+      "properties": {
+        "status": { "const": "failed" },
+        "error": { "type": "string" },
+        "outcome": { "$comment": "Whether the call may have reached the service.", "enum": ["not_sent", "sent", "unknown"] },
+        "detail": { "$comment": "The gateway's own words on an upstream failure (method, HTTP status, JSON-RPC code), never the upstream's text.", "type": "string" },
+        "result": { "$comment": "error tool_error: the MCP tool result, with the tool's own explanation (isError true). Any JSON." }
+      },
+      "additionalProperties": false
+    },
+    "GatewayPendingApproval": {
+      "type": "object",
+      "required": ["status", "action_id"],
+      "properties": {
+        "status": { "const": "pending_approval" },
+        "action_id": { "$ref": "#/$defs/ActionId" }
+      },
+      "additionalProperties": false
+    },
+    "GatewayDenied": {
+      "type": "object",
+      "required": ["status", "reason"],
+      "properties": {
+        "status": { "const": "denied" },
+        "reason": { "$ref": "#/$defs/DenyReason" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

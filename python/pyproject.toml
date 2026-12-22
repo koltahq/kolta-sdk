@@ -1,0 +1,59 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "kolta-sdk"
+version = "0.1.0"
+description = "Build a bot service for Kolta: verified events, signed Bot API calls, streaming answers (protocol kolta.bot/v1)."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "cryptography>=48",  # the first with ML-DSA-65
+  "httpx>=0.27",
+  "jsonschema>=4.23",
+  "referencing>=0.35",
+]
+classifiers = ["Framework :: AsyncIO", "Programming Language :: Python :: 3", "Typing :: Typed"]
+
+[project.optional-dependencies]
+serve = ["uvicorn>=0.30"]
+
+[project.urls]
+Homepage = "https://github.com/koltahq/kolta-sdk"
+
+[project.scripts]
+kolta-bot = "kolta_sdk.cli:main"
+
+[dependency-groups]
+dev = ["mypy>=1.11", "pytest>=8", "ruff>=0.6", "uvicorn>=0.30"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/kolta_sdk"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "README.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.mypy]
+strict = true
+files = ["src", "examples"]
+mypy_path = "src"
+
+[[tool.mypy.overrides]]
+module = ["jsonschema.*", "uvicorn.*"]
+ignore_missing_imports = true
+
+[tool.ruff]
+line-length = 140
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "ASYNC", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["ASYNC110"]  # polling keeps a test free of hooks in the code it tests

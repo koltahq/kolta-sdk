@@ -1,0 +1,101 @@
+#!/usr/bin/env bash
+# Every check of the repository, the ones CI runs: each language's own, then its example bots installed in an empty
+# folder and tested by the conformance kit. scripts/check typescript|python|rust runs one language's own checks.
+# Needs Node (.node-version), pnpm, Python 3.11+ and a Rust toolchain.
+set -uo pipefail
+cd "$(dirname "$0")/.." || exit 2
+
+[ -d "$HOME/.cargo/bin" ] && PATH=$HOME/.cargo/bin:$PATH
+node=$(<.node-version)
+if [ "$(node -v 2>/dev/null)" != "v$node" ]; then
+  for cached in "$HOME"/.cache/kolta/node-v"$node"-*/bin; do
+    [ -x "$cached/node" ] && PATH=$cached:$PATH
+  done
+fi
+export PATH
+logs=$(mktemp -d)
+trap 'rm -rf "$logs"' EXIT
+
+# The tests talk to this machine only: no web proxy between them.
+direct() { env -u HTTP_PROXY -u HTTPS_PROXY -u http_proxy -u https_proxy -u NODE_USE_ENV_PROXY "$@"; }
+
+# step <name> <command...>: one line, and the end of its output when it fails.
+step() {
+  local name=$1 start=$SECONDS
+  shift
+  if "$@" >"$logs/$name" 2>&1; then
+    echo "PASS $name ($((SECONDS - start)) s)"
+  else
+    echo "FAIL $name ($((SECONDS - start)) s)"
+    grep -v '^\s*$' "$logs/$name" | tail -40
+    return 1
+  fi
+}
+
+# all <pid...>: whether every one of them passed.
+all() {
+  local pid ok=0
+  for pid in "$@"; do wait "$pid" || ok=1; done
+  return "$ok"
+}
+
+# README.md shows the three hello bots as they are, without the comment they start with.
+readme() {
+  node -e '
+    const { readFileSync } = require("node:fs");
+    const readme = readFileSync("README.md", "utf8");
+    for (const file of ["typescript/bot-sdk/examples/hello-bot.ts", "python/examples/hello_bot.py", "rust/examples/hello_bot.rs"]) {
+      const code = readFileSync(file, "utf8").replace(/^(\/\/.*\n|""".*"""\n)\n?/, "");
+      if (!readme.includes(`\n${code}\u0060\u0060\u0060`)) throw new Error(`README.md does not show ${file} as it is`);
+    }'
+}
+
+typescript() {
+  step ts-install env CI=1 pnpm install --frozen-lockfile || return 1
+  local pids=()
+  step ts-types pnpm types:check & pids+=($!)
+  step ts-lint pnpm lint & pids+=($!)
+  step readme readme & pids+=($!)
+  for name in contract bot-sdk conformance; do
+    step "ts-test-$name" direct env CI=1 pnpm --filter "@koltahq/$name" test & pids+=($!)
+  done
+  all "${pids[@]}"
+}
+
+python() {
+  [ -x python/.venv/bin/python ] || step py-venv python3 -m venv python/.venv || return 1
+  step py-install python/.venv/bin/pip install --quiet --disable-pip-version-check -e "python[serve]" --group python/pyproject.toml:dev || return 1
+  local pids=()
+  step py-lint env -C python .venv/bin/ruff check . & pids+=($!)
+  step py-format env -C python .venv/bin/ruff format --check . & pids+=($!)
+  step py-types env -C python .venv/bin/mypy & pids+=($!)
+  step py-test direct env -C python .venv/bin/python -m pytest -q & pids+=($!)
+  all "${pids[@]}"
+}
+
+rust() {
+  local ok=0
+  step rs-format env -C rust cargo fmt --check || ok=1
+  step rs-fetch env -C rust cargo fetch --locked || return 1
+  # One after the other: cargo locks its build folder.
+  step rs-lint env -C rust cargo clippy --locked --all-targets -- -D warnings || ok=1
+  step rs-docs env -C rust RUSTDOCFLAGS="-D warnings" cargo doc --locked --no-deps || ok=1
+  step rs-test direct env -C rust cargo test --locked || ok=1
+  return "$ok"
+}
+
+case ${1:-.} in
+  typescript | python | rust) "$1" ;;
+  .)
+    pids=()
+    for language in typescript python rust; do "$language" & pids+=($!); done
+    all "${pids[@]}" || exit 1
+    pids=()
+    for language in typescript python rust; do step "hello-$language" scripts/hello.sh "$language" & pids+=($!); done
+    all "${pids[@]}"
+    ;;
+  *)
+    echo "usage: scripts/check [typescript|python|rust]" >&2
+    exit 2
+    ;;
+esac

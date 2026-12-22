@@ -50,12 +50,18 @@ readme() {
     }'
 }
 
+# A package holds only files of its own folder, so Python and Rust each have a copy. pnpm packs the one at the root.
+license() {
+  cmp LICENSE python/LICENSE && cmp LICENSE rust/LICENSE
+}
+
 typescript() {
   step ts-install env CI=1 pnpm install --frozen-lockfile || return 1
   local pids=()
   step ts-types pnpm types:check & pids+=($!)
   step ts-lint pnpm lint & pids+=($!)
   step readme readme & pids+=($!)
+  step license license & pids+=($!)
   for name in contract bot-sdk conformance; do
     step "ts-test-$name" direct env CI=1 pnpm --filter "@koltahq/$name" test & pids+=($!)
   done

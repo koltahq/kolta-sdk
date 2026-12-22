@@ -2,6 +2,7 @@
   "name": "@koltahq/bot-sdk",
   "version": "0.1.0",
   "description": "Build a bot service for Kolta: verified events, signed Bot API calls, streaming answers.",
+  "license": "Apache-2.0",
   "homepage": "https://github.com/koltahq/kolta-sdk#readme",
   "repository": {
     "type": "git",

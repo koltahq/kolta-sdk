@@ -4,9 +4,10 @@ version = "0.1.0"
 edition = "2024"
 rust-version = "1.88"
 description = "Build a bot service for Kolta: verified events, signed Bot API calls, streaming answers (protocol kolta.bot/v1)."
+license = "Apache-2.0"
 repository = "https://github.com/koltahq/kolta-sdk"
 readme = "README.md"
-include = ["src", "examples", "README.md"]
+include = ["src", "examples", "README.md", "LICENSE"]
 
 [dependencies]
 aws-lc-rs = "1.18" # the first with ML-DSA outside its unstable module

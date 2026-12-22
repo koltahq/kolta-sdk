@@ -2,6 +2,7 @@
   "name": "@koltahq/contract",
   "version": "0.1.0",
   "description": "The kolta.bot/v1 protocol in machine-readable form: JSON Schemas, types, validators, readers and ML-DSA-65 signatures.",
+  "license": "Apache-2.0",
   "homepage": "https://github.com/koltahq/kolta-sdk#readme",
   "repository": {
     "type": "git",

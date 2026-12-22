@@ -2,6 +2,7 @@
   "name": "@koltahq/conformance",
   "version": "0.1.0",
   "description": "The kolta.bot/v1 conformance kit: plays Kolta against your bot service and checks its answers.",
+  "license": "Apache-2.0",
   "homepage": "https://github.com/koltahq/kolta-sdk#readme",
   "repository": {
     "type": "git",

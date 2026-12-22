@@ -172,3 +172,7 @@ No registry token is stored. Each registry trusts `release.yml` and one environm
 `crates` on crates.io. npmjs.com and crates.io accept that setting only for a package that exists, so a person publishes the
 first version of `@koltahq/contract`, `@koltahq/bot-sdk`, `@koltahq/conformance` (the `npm` artifact of a rehearsal, in this
 order) and `kolta-sdk`. Then set the repository variables `PUBLISH_NPM` and `PUBLISH_CRATES` to `true`.
+
+## License
+
+Apache-2.0, see [LICENSE](LICENSE).

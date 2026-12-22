@@ -30,7 +30,7 @@
   ],
   "scripts": {
     "build": "node ../build.mjs",
-    "test": "vitest run --maxWorkers=2",
+    "test": "vitest run --maxWorkers=2 --testTimeout=30000",
     "types:check": "tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {

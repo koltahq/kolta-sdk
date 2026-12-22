@@ -89,9 +89,11 @@ rust() {
 case ${1:-.} in
   typescript | python | rust) "$1" ;;
   .)
+    # Not Rust beside the others: its compiler takes every core, and their tests would time out.
     pids=()
-    for language in typescript python rust; do "$language" & pids+=($!); done
+    for language in typescript python; do "$language" & pids+=($!); done
     all "${pids[@]}" || exit 1
+    rust || exit 1
     pids=()
     for language in typescript python rust; do step "hello-$language" scripts/hello.sh "$language" & pids+=($!); done
     all "${pids[@]}"

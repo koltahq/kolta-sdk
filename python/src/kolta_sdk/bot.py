@@ -14,6 +14,7 @@ import time
 from collections import OrderedDict
 from collections.abc import AsyncIterable, AsyncIterator, Awaitable, Callable, MutableMapping, Sequence
 from dataclasses import dataclass, field
+from time import monotonic
 from typing import Any, Generic, Protocol, TypeVar, cast
 
 import httpx
@@ -158,14 +159,14 @@ class MemorySeenStore:
 
     async def get(self, event_id: str) -> SeenRecord | None:
         entry = self._entries.get(event_id)
-        if entry is not None and time.monotonic() - entry[1] > _SEEN_TTL_S:
+        if entry is not None and monotonic() - entry[1] > _SEEN_TTL_S:
             self._drop(event_id)
             return None
         return entry[0] if entry is not None else None
 
     async def set(self, event_id: str, record: SeenRecord) -> None:
         self._drop(event_id)
-        now = time.monotonic()
+        now = monotonic()
         size = len(record.answer.body) if record.answer is not None and record.answer.body is not None else 0
         self._entries[event_id] = (record, now, size)
         self._bytes += size
@@ -212,15 +213,15 @@ class _KoltaKeys:
             if not response.is_success:
                 raise ValueError(f"{self._url} answered {response.status_code}")
             self._keys = {k["kid"]: k for k in schema.parse_jwks(load_json(response.content))["keys"]}
-            self._fetched_at, self._failure = time.monotonic(), None
+            self._fetched_at, self._failure = monotonic(), None
         except (httpx.HTTPError, TimeoutError, ValueError) as error:
-            self._failed_at, self._failure = time.monotonic(), error
+            self._failed_at, self._failure = monotonic(), error
         finally:
             self._loading = None
 
     async def __call__(self, kid: str, _bot_id: str | None = None) -> PublicJwk | None:
         if kid not in self._keys and not self._fixed:
-            now = time.monotonic()
+            now = monotonic()
             due = now - self._fetched_at >= _JWKS_REFETCH_S if self._failure is None else now - self._failed_at >= _JWKS_RETRY_S
             if self._loading is None and due:
                 self._loading = asyncio.create_task(self._load())

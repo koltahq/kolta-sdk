@@ -11,6 +11,11 @@ on:
 permissions:
   contents: read
 
+# A newer push to a branch replaces the checks still running for the older one; on main every commit is checked.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref_name == 'main' && github.sha || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   typescript:
     runs-on: ubuntu-latest

@@ -64,6 +64,8 @@ typescript() {
 
 python() {
   [ -x python/.venv/bin/python ] || step py-venv python3 -m venv python/.venv || return 1
+  # The pip that comes with Python 3.11 does not know --group.
+  step py-pip python/.venv/bin/pip install --quiet --disable-pip-version-check "pip>=25.1" || return 1
   step py-install python/.venv/bin/pip install --quiet --disable-pip-version-check -e "python[serve]" --group python/pyproject.toml:dev || return 1
   local pids=()
   step py-lint env -C python .venv/bin/ruff check . & pids+=($!)

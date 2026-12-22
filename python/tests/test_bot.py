@@ -449,7 +449,7 @@ def test_hire_sync_runs_in_order_and_skips_the_overtaken():
 def test_memory_seen_store_is_bounded(monkeypatch):
     async def check():
         now = [0.0]
-        monkeypatch.setattr(bot_module.time, "monotonic", lambda: now[0])
+        monkeypatch.setattr(bot_module, "monotonic", lambda: now[0])
         store = MemorySeenStore(max_entries=2, max_bytes=10)
         for name in "abc":
             await store.set(name, SeenRecord(1))
@@ -481,7 +481,7 @@ def test_a_store_that_fails_is_a_503():
 def test_keys_are_fetched_once_and_again_on_an_unknown_kid_once_a_minute(monkeypatch):
     async def check():
         now = [1000.0]
-        monkeypatch.setattr(bot_module.time, "monotonic", lambda: now[0])
+        monkeypatch.setattr(bot_module, "monotonic", lambda: now[0])
         kolta = FakeKolta()
         bot = kolta.bot()
         await asyncio.gather(*(kolta.send(bot, kolta.event("ping")) for _ in range(3)))
@@ -498,7 +498,7 @@ def test_keys_are_fetched_once_and_again_on_an_unknown_kid_once_a_minute(monkeyp
 def test_keys_that_cannot_be_read_are_a_503_until_they_can(monkeypatch):
     async def check():
         now = [1000.0]
-        monkeypatch.setattr(bot_module.time, "monotonic", lambda: now[0])
+        monkeypatch.setattr(bot_module, "monotonic", lambda: now[0])
         kolta = FakeKolta()
         good, kolta.jwks_answer = kolta.jwks_answer, lambda: httpx.Response(502)
         bot = kolta.bot()

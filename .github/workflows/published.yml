@@ -1,0 +1,33 @@
+# The published packages, the way a bot's developer gets them: on a clean machine, the example bots of the last release with
+# the SDK from npmjs.com, PyPI or crates.io, tested by the published conformance kit. Every Monday, by hand, and when this
+# file changes.
+name: published
+
+on:
+  schedule:
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+  push:
+    paths: [.github/workflows/published.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  hello:
+    strategy:
+      fail-fast: false
+      matrix: { language: [typescript, python, rust] }
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { fetch-depth: 0 }
+      - run: git checkout --quiet "$(git describe --tags --abbrev=0 --match 'v*')" && git describe --tags
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version-file: .node-version }
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        if: matrix.language == 'python'
+        with: { python-version: "3.14" }
+      - run: mkdir -p node_modules # where hello.sh keeps its lock; nothing of this repository is built
+      - run: scripts/hello.sh ${{ matrix.language }} registry

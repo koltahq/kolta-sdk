@@ -35,8 +35,7 @@ cargo add kolta-sdk
 cargo add kolta-sdk --git https://github.com/koltahq/kolta-sdk --tag v0.1.0
 ```
 
-A version is there once it is on the [releases page](https://github.com/koltahq/kolta-sdk/releases). Before the first one,
-put `main` where the git lines say `v0.1.0` (for Rust, `--branch main`).
+The versions are on the [releases page](https://github.com/koltahq/kolta-sdk/releases).
 
 ## Hello bot
 
@@ -133,7 +132,9 @@ Start the bot with `KOLTA_URL=http://127.0.0.1:4700`. More in [typescript/confor
 - The whole Bot API: events, actions, action results, hires, hire tokens, files.
 
 All three pass the protocol's known-answer signature vectors
-([signature-vectors.json](typescript/contract/fixtures/signature-vectors.json)) and the conformance kit on every push.
+([signature-vectors.json](typescript/contract/fixtures/signature-vectors.json)) and the conformance kit on every push. Every week the
+packages on npmjs.com, PyPI and crates.io are installed on a clean machine and pass it too
+([published.yml](.github/workflows/published.yml)).
 
 Two things differ. TypeScript and Python check an answer against the protocol's schemas before sending it, unless
 `KOLTA_ENV=production`; Rust's types rule most of those mistakes out, and Kolta answers 422 to the rest (say, a card with four

@@ -43,6 +43,9 @@ function errors(value: unknown): Array<{ at: string; message: string }> {
   return result.ok ? [] : result.errors;
 }
 
+const many = (n: number, item: (i: number) => unknown) => Array.from({ length: n }, (_, i) => item(i));
+const option = (i: number) => ({ value: `v${i}`, label: `V${i}` });
+
 // callyManifest. Questions: 0 calendar, 1 work_hours, 2 buffer_min, 3 focus_days, 4 invite_external,
 // 5 daily_cap, 6 invite_note, 7 careful. Rules: 0 reclass send_invite, 1 limit from daily_cap (no in),
 // 2 careful, 3 outlook limit. Actions: 0 find_slots, 1 draft_agenda, 2 create_event, 3 cancel_event,
@@ -111,6 +114,11 @@ describe("schema rejects", () => {
     ["a param name with a line break", callyManifest, [["/actions/0/params/0/name", "to\nbcc"]], "/actions/0/params/0/name"],
     ["a param name with a C1 control character", callyManifest, [["/actions/0/params/0/name", "to\u0085"]], "/actions/0/params/0/name"],
     ["a param required that is not a boolean", callyManifest, [["/actions/0/params/0/required", "yes"]], "/actions/0/params/0/required"],
+    // Action 1's params: 0 title (text), 1 agenda (longtext).
+    ["a param with no options", callyManifest, [["/actions/1/params/0/options", []]], "/actions/1/params/0/options"],
+    ["a param with 201 options", callyManifest, [["/actions/1/params/0/options", many(201, option)]], "/actions/1/params/0/options"],
+    ["a param option without a label", callyManifest, [["/actions/1/params/0/options", [{ value: "a" }]]], "/actions/1/params/0/options/0/label"],
+    ["a param option that is a number", callyManifest, [["/actions/1/params/0/options", [{ value: 1, label: "1" }]]], "/actions/1/params/0/options/0/value"],
     ["spend_or_send without a limit", callyManifest, [["/actions/4/limit", DELETE]], "/actions/4/limit"],
     ["a limit per year", callyManifest, [["/actions/2/limit/per", "year"]], "/actions/2/limit/per"],
     ["several limits as a list", callyManifest, [["/actions/2/limit", [{ per: "day", max: 20 }]]], "/actions/2/limit"],
@@ -236,6 +244,10 @@ describe("cross checks reject", () => {
       [["/schedule/options/1/cron", ["58 23 * * SUN", "0 0 * * MON"]]],
       "/schedule/options/1/cron",
     ],
+    ["a duplicate param option", callyManifest, [["/actions/1/params/0/options", [option(0), option(1), option(0)]]], "/actions/1/params/0/options/2/value"],
+    ["a blank param option", callyManifest, [["/actions/1/params/0/options", [{ value: " ", label: "Trống" }]]], "/actions/1/params/0/options/0/value"],
+    ["options on a longtext param", callyManifest, [["/actions/1/params/1/options", [option(0)]]], "/actions/1/params/1/options"],
+    ["options on a number param", callyManifest, [["/actions/4/params/2/options", [option(0)]]], "/actions/4/params/2/options"],
     ["a rule autonomy above setup.autonomy.max", callyManifest, [["/setup/rules/2/then/autonomy", 5]], "/setup/rules/2/then/autonomy"],
     [
       "a reclass to spend_or_send of an action without a limit",
@@ -310,6 +322,8 @@ describe("accepts", () => {
     ["a param name of 64 characters", callyManifest, [["/actions/0/params/0/name", "p".repeat(64)]]],
     // amount_param names a param, so it has the param name grammar, not the id grammar.
     ["a camelCase amount_param", callyManifest, [["/actions/5/params/2/name", "amountCents"], ["/actions/5/limit/amount_param", "amountCents"]]],
+    ["options on a text param, with labels in two languages", callyManifest, [["/actions/1/params/0/options", [{ value: "HN", label: { vi: "Hà Nội", en: "Hanoi" } }]]]],
+    ["200 options on a list param", callyManifest, [["/actions/0/params/0/options", many(200, option)]]],
     ["a button style default on a row action", callyManifest, [["/ui/views/0/row_actions/0/style", "default"]]],
     ["several schedule options, not editable, with a default", remiManifest, [["/schedule/editable", false]]],
     ["one schedule option, no default", remiManifest, [["/schedule/default", DELETE], ["/schedule/options", [remiManifest.schedule.options[0]]]]],
@@ -322,7 +336,6 @@ describe("accepts", () => {
   });
 });
 
-const many = (n: number, item: (i: number) => unknown) => Array.from({ length: n }, (_, i) => item(i));
 const column = (i: number) => ({ id: `c${i}`, label: `C${i}`, type: "text" });
 const kpi = (i: number) => ({ id: `k${i}`, label: `K${i}` });
 const filter = (i: number) => ({ id: `f${i}`, label: `F${i}`, type: "select", options: [{ value: "a", label: "A" }] });
@@ -347,6 +360,7 @@ describe("§3 Lengths: per language, in characters", () => {
     ["/connections/0/title", 200],
     ["/actions/0/title", 200],
     ["/actions/0/params/0/label", 200],
+    ["/actions/1/params/0/options/0/label", 200, edited(callyManifest, ["/actions/1/params/0/options", [option(0)]])],
     ["/schedule/options/0/label", 200, remiManifest],
     ["/ui/suggestions/0", 200],
     ["/ui/stats/0/label", 200],

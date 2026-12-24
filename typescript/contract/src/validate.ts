@@ -322,6 +322,16 @@ function crossChecks(m: Manifest): ValidationError[] {
     actions.forEach((action, i) => {
       const at = `/actions/${i}`;
       unique(action.params, `${at}/params`, "name", report);
+      action.params?.forEach((param, p) => {
+        if (!param.options) return;
+        const optionsAt = `${at}/params/${p}/options`;
+        if (param.type !== "text" && param.type !== "list") report(optionsAt, `only a text or list param has options, not ${param.type}`);
+        unique(param.options, optionsAt, "value", report);
+        // An edit to a blank text empties the param: such an option could not be picked.
+        param.options.forEach((o, j) => {
+          if (o.value.trim() === "") report(`${optionsAt}/${j}/value`, "must not be blank");
+        });
+      });
       const via = action.via;
       if (via !== "bot") {
         if (!connections.some((c) => c.id === via.connection)) report(`${at}/via/connection`, `unknown connection "${via.connection}"`);

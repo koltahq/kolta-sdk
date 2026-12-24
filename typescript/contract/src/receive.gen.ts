@@ -30,10 +30,10 @@ const pattern7 = new RegExp("^[a-z][a-z0-9_]{0,47}$", "u");
 const pattern16 = new RegExp("^[a-z][a-z0-9-]{1,63}$", "u");
 const pattern38 = new RegExp("^own_[0-9A-Za-z]{1,64}$", "u");
 
-function validate86(data, {instancePath="", parentData, parentDataProperty, rootData=data, dynamicAnchors={}}={}){
+function validate87(data, {instancePath="", parentData, parentDataProperty, rootData=data, dynamicAnchors={}}={}){
 let vErrors = null;
 let errors = 0;
-const evaluated0 = validate86.evaluated;
+const evaluated0 = validate87.evaluated;
 if(evaluated0.dynamicProps){
 evaluated0.props = undefined;
 }
@@ -1017,18 +1017,18 @@ vErrors.push(err75);
 }
 errors++;
 }
-validate86.errors = vErrors;
+validate87.errors = vErrors;
 return errors === 0;
 }
-validate86.evaluated = {"props":true,"dynamicProps":false,"dynamicItems":false};
+validate87.evaluated = {"props":true,"dynamicProps":false,"dynamicItems":false};
 
 const schema112 = {"type":"object","required":["reason"],"properties":{"reason":{"$ref":"#/$defs/HireSyncReason"}},"additionalProperties":false};
 const schema113 = {"type":"string","minLength":1};
 
-function validate88(data, {instancePath="", parentData, parentDataProperty, rootData=data, dynamicAnchors={}}={}){
+function validate89(data, {instancePath="", parentData, parentDataProperty, rootData=data, dynamicAnchors={}}={}){
 let vErrors = null;
 let errors = 0;
-const evaluated0 = validate88.evaluated;
+const evaluated0 = validate89.evaluated;
 if(evaluated0.dynamicProps){
 evaluated0.props = undefined;
 }
@@ -1087,10 +1087,10 @@ vErrors.push(err3);
 }
 errors++;
 }
-validate88.errors = vErrors;
+validate89.errors = vErrors;
 return errors === 0;
 }
-validate88.evaluated = {"props":true,"dynamicProps":false,"dynamicItems":false};
+validate89.evaluated = {"props":true,"dynamicProps":false,"dynamicItems":false};
 
 const schema115 = {"type":"object","required":["message","history"],"properties":{"message":{"$ref":"#/$defs/Message"},"history":{"type":"array","maxItems":100,"items":{"$ref":"#/$defs/Message"}}},"additionalProperties":false};
 const schema116 = {"type":"object","required":["id","role","text","time"],"properties":{"id":{"$ref":"#/$defs/MessageId"},"role":{"enum":["owner","bot"]},"text":{"type":"string"},"files":{"type":"array","items":{"$ref":"#/$defs/File"}},"channel":{"enum":["web","telegram"]},"time":{"type":"string","format":"date-time"}},"additionalProperties":false};
@@ -1104,10 +1104,10 @@ const pattern43 = new RegExp("^[A-Za-z0-9._+-]+/[A-Za-z0-9._+-]+( *;.*)?$", "u")
 const pattern44 = new RegExp("^[Hh][Tt][Tt][Pp][Ss]?://[^/?#@\\s]+([/?#]\\S*)?$", "u");
 const formats8 = formats["http-url"];
 
-function validate93(data, {instancePath="", parentData, parentDataProperty, rootData=data, dynamicAnchors={}}={}){
+function validate94(data, {instancePath="", parentData, parentDataProperty, rootData=data, dynamicAnchors={}}={}){
 let vErrors = null;
 let errors = 0;
-const evaluated0 = validate93.evaluated;
+const evaluated0 = validate94.evaluated;
 if(evaluated0.dynamicProps){
 evaluated0.props = undefined;
 }
@@ -1316,16 +1316,16 @@ vErrors.push(err16);
 }
 errors++;
 }
-validate93.errors = vErrors;
+validate94.errors = vErrors;
 return errors === 0;
 }
-validate93.evaluated = {"props":true,"dynamicProps":false,"dynamicItems":false};
+validate94.evaluated = {"props":true,"dynamicProps":false,"dynamicItems":false};
 
 
-function validate92(data, {instancePath="", parentData, parentDataProperty, rootData=data, dynamicAnchors={}}={}){
+function validate93(data, {instancePath="", parentData, parentDataProperty, rootData=data, dynamicAnchors={}}={}){
 let vErrors = null;
 let errors = 0;
-const evaluated0 = validate92.evaluated;
+const evaluated0 = validate93.evaluated;
 if(evaluated0.dynamicProps){
 evaluated0.props = undefined;
 }
@@ -1434,8 +1434,8 @@ let data3 = data.files;
 if(Array.isArray(data3)){
 const len0 = data3.length;
 for(let i0=0; i0<len0; i0++){
-if(!(validate93(data3[i0], {instancePath:instancePath+"/files/" + i0,parentData:data3,parentDataProperty:i0,rootData,dynamicAnchors}))){
-vErrors = vErrors === null ? validate93.errors : vErrors.concat(validate93.errors);
+if(!(validate94(data3[i0], {instancePath:instancePath+"/files/" + i0,parentData:data3,parentDataProperty:i0,rootData,dynamicAnchors}))){
+vErrors = vErrors === null ? validate94.errors : vErrors.concat(validate94.errors);
 errors = vErrors.length;
 }
 }
@@ -1500,16 +1500,16 @@ vErrors.push(err12);
 }
 errors++;
 }
-validate92.errors = vErrors;
+validate93.errors = vErrors;
 return errors === 0;
 }
-validate92.evaluated = {"props":true,"dynamicProps":false,"dynamicItems":false};
+validate93.evaluated = {"props":true,"dynamicProps":false,"dynamicItems":false};
 
 
-function validate91(data, {instancePath="", parentData, parentDataProperty, rootData=data, dynamicAnchors={}}={}){
+function validate92(data, {instancePath="", parentData, parentDataProperty, rootData=data, dynamicAnchors={}}={}){
 let vErrors = null;
 let errors = 0;
-const evaluated0 = validate91.evaluated;
+const evaluated0 = validate92.evaluated;
 if(evaluated0.dynamicProps){
 evaluated0.props = undefined;
 }
@@ -1543,8 +1543,8 @@ delete data[key0];
 }
 }
 if(data.message !== undefined){
-if(!(validate92(data.message, {instancePath:instancePath+"/message",parentData:data,parentDataProperty:"message",rootData,dynamicAnchors}))){
-vErrors = vErrors === null ? validate92.errors : vErrors.concat(validate92.errors);
+if(!(validate93(data.message, {instancePath:instancePath+"/message",parentData:data,parentDataProperty:"message",rootData,dynamicAnchors}))){
+vErrors = vErrors === null ? validate93.errors : vErrors.concat(validate93.errors);
 errors = vErrors.length;
 }
 }
@@ -1563,8 +1563,8 @@ errors++;
 }
 const len0 = data1.length;
 for(let i0=0; i0<len0; i0++){
-if(!(validate92(data1[i0], {instancePath:instancePath+"/history/" + i0,parentData:data1,parentDataProperty:i0,rootData,dynamicAnchors}))){
-vErrors = vErrors === null ? validate92.errors : vErrors.concat(validate92.errors);
+if(!(validate93(data1[i0], {instancePath:instancePath+"/history/" + i0,parentData:data1,parentDataProperty:i0,rootData,dynamicAnchors}))){
+vErrors = vErrors === null ? validate93.errors : vErrors.concat(validate93.errors);
 errors = vErrors.length;
 }
 }
@@ -1591,19 +1591,19 @@ vErrors.push(err4);
 }
 errors++;
 }
-validate91.errors = vErrors;
+validate92.errors = vErrors;
 return errors === 0;
 }
-validate91.evaluated = {"props":true,"dynamicProps":false,"dynamicItems":false};
+validate92.evaluated = {"props":true,"dynamicProps":false,"dynamicItems":false};
 
 const schema122 = {"type":"object","required":["message_id","card_id","button_id"],"properties":{"message_id":{"$ref":"#/$defs/MessageId"},"card_id":{"$ref":"bot-events.schema.json#/$defs/CardId"},"button_id":{"$ref":"manifest.schema.json#/$defs/Id"},"value":{"type":"string"}},"additionalProperties":false};
 const schema135 = {"description":"1 to 128 visible characters: no whitespace or control characters","type":"string","pattern":"^[^\\s\\p{Cc}]{1,128}$"};
 const pattern49 = new RegExp("^[^\\s\\p{Cc}]{1,128}$", "u");
 
-function validate99(data, {instancePath="", parentData, parentDataProperty, rootData=data, dynamicAnchors={}}={}){
+function validate100(data, {instancePath="", parentData, parentDataProperty, rootData=data, dynamicAnchors={}}={}){
 let vErrors = null;
 let errors = 0;
-const evaluated0 = validate99.evaluated;
+const evaluated0 = validate100.evaluated;
 if(evaluated0.dynamicProps){
 evaluated0.props = undefined;
 }
@@ -1745,10 +1745,10 @@ vErrors.push(err10);
 }
 errors++;
 }
-validate99.errors = vErrors;
+validate100.errors = vErrors;
 return errors === 0;
 }
-validate99.evaluated = {"props":true,"dynamicProps":false,"dynamicItems":false};
+validate100.evaluated = {"props":true,"dynamicProps":false,"dynamicItems":false};
 
 const schema175 = {"type":"object","required":["action"],"properties":{"action":{"$ref":"bot-api.schema.json#/$defs/Action"}},"additionalProperties":false};
 const schema176 = {"description":"The decision on an action (section 7.3), sent in action.resolved.","type":"object","required":["id","action","status","params","edited","decided_by","decided_at","result"],"properties":{"id":{"$ref":"#/$defs/ActionId"},"action":{"$ref":"manifest.schema.json#/$defs/Id"},"status":{"enum":["approved","denied","expired","cancelled","done","failed"]},"params":{"$ref":"#/$defs/Params"},"edited":{"type":"array","uniqueItems":true,"items":{"$ref":"manifest.schema.json#/$defs/ParamName"}},"decided_by":{"enum":["owner","auto","system"]},"decided_at":{"type":"string","format":"date-time"},"result":{"$comment":"Filled when Kolta executed it (section 7.3): the tool result on done, an ActionFailure on failed; null otherwise."}},"additionalProperties":false,"$comment":"A failed action with a result is a connection action Kolta ran: Kolta never fills the result of a via bot action.","if":{"properties":{"status":{"const":"failed"}}},"then":{"properties":{"result":{"if":{"type":"null"},"else":{"$ref":"#/$defs/ActionFailure"}}}}};
@@ -1757,10 +1757,10 @@ const schema79 = {"description":"1 to 64 characters, no control characters","typ
 const schema177 = {"description":"The result of a failed connection action (section 7.3).","type":"object","required":["error","outcome"],"properties":{"error":{"type":"string"},"outcome":{"$ref":"#/$defs/GatewayFailed/properties/outcome"},"detail":{"$comment":"A short description (section 7.3).","type":"string"},"result":{"$comment":"The tool's own explanation, when the tool itself reported the error (section 7.3). Any JSON."}},"additionalProperties":false};
 const schema178 = {"$comment":"Whether the call may have reached the service.","enum":["not_sent","sent","unknown"]};
 
-function validate134(data, {instancePath="", parentData, parentDataProperty, rootData=data, dynamicAnchors={}}={}){
+function validate135(data, {instancePath="", parentData, parentDataProperty, rootData=data, dynamicAnchors={}}={}){
 let vErrors = null;
 let errors = 0;
-const evaluated0 = validate134.evaluated;
+const evaluated0 = validate135.evaluated;
 if(evaluated0.dynamicProps){
 evaluated0.props = undefined;
 }
@@ -1843,18 +1843,18 @@ vErrors.push(err5);
 }
 errors++;
 }
-validate134.errors = vErrors;
+validate135.errors = vErrors;
 return errors === 0;
 }
-validate134.evaluated = {"props":true,"dynamicProps":false,"dynamicItems":false};
+validate135.evaluated = {"props":true,"dynamicProps":false,"dynamicItems":false};
 
 const schema181 = {"description":"Param names and values; a value may be any JSON, and params the Manifest does not declare are allowed.","type":"object","propertyNames":{"$ref":"manifest.schema.json#/$defs/ParamName"},"additionalProperties":true};
 const pattern20 = new RegExp("^[^\\u0000-\\u001f\\u007f-\\u009f]*$", "u");
 
-function validate136(data, {instancePath="", parentData, parentDataProperty, rootData=data, dynamicAnchors={}}={}){
+function validate137(data, {instancePath="", parentData, parentDataProperty, rootData=data, dynamicAnchors={}}={}){
 let vErrors = null;
 let errors = 0;
-const evaluated0 = validate136.evaluated;
+const evaluated0 = validate137.evaluated;
 if(evaluated0.dynamicProps){
 evaluated0.props = undefined;
 }
@@ -1929,18 +1929,18 @@ vErrors.push(err5);
 }
 errors++;
 }
-validate136.errors = vErrors;
+validate137.errors = vErrors;
 return errors === 0;
 }
-validate136.evaluated = {"props":true,"dynamicProps":false,"dynamicItems":false};
+validate137.evaluated = {"props":true,"dynamicProps":false,"dynamicItems":false};
 
 const pattern71 = new RegExp("^act_[0-9A-Za-z]{1,64}$", "u");
 const func0 = runtime.equal;
 
-function validate133(data, {instancePath="", parentData, parentDataProperty, rootData=data, dynamicAnchors={}}={}){
+function validate134(data, {instancePath="", parentData, parentDataProperty, rootData=data, dynamicAnchors={}}={}){
 let vErrors = null;
 let errors = 0;
-const evaluated0 = validate133.evaluated;
+const evaluated0 = validate134.evaluated;
 if(evaluated0.dynamicProps){
 evaluated0.props = undefined;
 }
@@ -2004,8 +2004,8 @@ vErrors = null;
 }
 if(!_valid1){
 const _errs10 = errors;
-if(!(validate134(data1, {instancePath:instancePath+"/result",parentData:data,parentDataProperty:"result",rootData,dynamicAnchors}))){
-vErrors = vErrors === null ? validate134.errors : vErrors.concat(validate134.errors);
+if(!(validate135(data1, {instancePath:instancePath+"/result",parentData:data,parentDataProperty:"result",rootData,dynamicAnchors}))){
+vErrors = vErrors === null ? validate135.errors : vErrors.concat(validate135.errors);
 errors = vErrors.length;
 }
 var _valid1 = _errs10 === errors;
@@ -2191,8 +2191,8 @@ errors++;
 }
 }
 if(data.params !== undefined){
-if(!(validate136(data.params, {instancePath:instancePath+"/params",parentData:data,parentDataProperty:"params",rootData,dynamicAnchors}))){
-vErrors = vErrors === null ? validate136.errors : vErrors.concat(validate136.errors);
+if(!(validate137(data.params, {instancePath:instancePath+"/params",parentData:data,parentDataProperty:"params",rootData,dynamicAnchors}))){
+vErrors = vErrors === null ? validate137.errors : vErrors.concat(validate137.errors);
 errors = vErrors.length;
 }
 }
@@ -2326,16 +2326,16 @@ vErrors.push(err26);
 }
 errors++;
 }
-validate133.errors = vErrors;
+validate134.errors = vErrors;
 return errors === 0;
 }
-validate133.evaluated = {"props":true,"dynamicProps":false,"dynamicItems":false};
+validate134.evaluated = {"props":true,"dynamicProps":false,"dynamicItems":false};
 
 
-function validate132(data, {instancePath="", parentData, parentDataProperty, rootData=data, dynamicAnchors={}}={}){
+function validate133(data, {instancePath="", parentData, parentDataProperty, rootData=data, dynamicAnchors={}}={}){
 let vErrors = null;
 let errors = 0;
-const evaluated0 = validate132.evaluated;
+const evaluated0 = validate133.evaluated;
 if(evaluated0.dynamicProps){
 evaluated0.props = undefined;
 }
@@ -2359,8 +2359,8 @@ delete data[key0];
 }
 }
 if(data.action !== undefined){
-if(!(validate133(data.action, {instancePath:instancePath+"/action",parentData:data,parentDataProperty:"action",rootData,dynamicAnchors}))){
-vErrors = vErrors === null ? validate133.errors : vErrors.concat(validate133.errors);
+if(!(validate134(data.action, {instancePath:instancePath+"/action",parentData:data,parentDataProperty:"action",rootData,dynamicAnchors}))){
+vErrors = vErrors === null ? validate134.errors : vErrors.concat(validate134.errors);
 errors = vErrors.length;
 }
 }
@@ -2375,19 +2375,19 @@ vErrors.push(err1);
 }
 errors++;
 }
-validate132.errors = vErrors;
+validate133.errors = vErrors;
 return errors === 0;
 }
-validate132.evaluated = {"props":true,"dynamicProps":false,"dynamicItems":false};
+validate133.evaluated = {"props":true,"dynamicProps":false,"dynamicItems":false};
 
 const schema185 = {"type":"object","required":["run_id","option","due_at","manual","missed"],"properties":{"run_id":{"$ref":"#/$defs/RunId"},"option":{"$comment":"null for Run now on a bot without schedule options. if/then/else rather than anyOf, so a wrong value gets one error.","if":{"type":"string"},"then":{"$ref":"manifest.schema.json#/$defs/Id"},"else":{"type":"null"}},"due_at":{"type":"string","format":"date-time"},"manual":{"type":"boolean"},"missed":{"type":"integer","minimum":0}},"additionalProperties":false};
 const schema154 = {"description":"run_ and 1 to 64 letters or digits","type":"string","pattern":"^run_[0-9A-Za-z]{1,64}$"};
 const pattern58 = new RegExp("^run_[0-9A-Za-z]{1,64}$", "u");
 
-function validate141(data, {instancePath="", parentData, parentDataProperty, rootData=data, dynamicAnchors={}}={}){
+function validate142(data, {instancePath="", parentData, parentDataProperty, rootData=data, dynamicAnchors={}}={}){
 let vErrors = null;
 let errors = 0;
-const evaluated0 = validate141.evaluated;
+const evaluated0 = validate142.evaluated;
 if(evaluated0.dynamicProps){
 evaluated0.props = undefined;
 }
@@ -2630,17 +2630,17 @@ vErrors.push(err17);
 }
 errors++;
 }
-validate141.errors = vErrors;
+validate142.errors = vErrors;
 return errors === 0;
 }
-validate141.evaluated = {"props":true,"dynamicProps":false,"dynamicItems":false};
+validate142.evaluated = {"props":true,"dynamicProps":false,"dynamicItems":false};
 
 const schema189 = {"type":"object","required":["view","filters","search","sort","cursor","limit"],"properties":{"view":{"$ref":"manifest.schema.json#/$defs/Id"},"filters":{"type":"object","propertyNames":{"$ref":"manifest.schema.json#/$defs/Id"},"additionalProperties":{"type":"string"}},"search":{"type":"string"},"sort":{"type":["object","null"],"required":["column","direction"],"properties":{"column":{"$ref":"manifest.schema.json#/$defs/Id"},"direction":{"enum":["asc","desc"]}},"additionalProperties":false},"cursor":{"type":["string","null"]},"limit":{"type":"integer","minimum":1,"maximum":200}},"additionalProperties":false};
 
-function validate144(data, {instancePath="", parentData, parentDataProperty, rootData=data, dynamicAnchors={}}={}){
+function validate145(data, {instancePath="", parentData, parentDataProperty, rootData=data, dynamicAnchors={}}={}){
 let vErrors = null;
 let errors = 0;
-const evaluated0 = validate144.evaluated;
+const evaluated0 = validate145.evaluated;
 if(evaluated0.dynamicProps){
 evaluated0.props = undefined;
 }
@@ -2952,17 +2952,17 @@ vErrors.push(err24);
 }
 errors++;
 }
-validate144.errors = vErrors;
+validate145.errors = vErrors;
 return errors === 0;
 }
-validate144.evaluated = {"props":true,"dynamicProps":false,"dynamicItems":false};
+validate145.evaluated = {"props":true,"dynamicProps":false,"dynamicItems":false};
 
 const schema194 = {"type":"object","required":["view","row_id","action_id"],"properties":{"view":{"$ref":"manifest.schema.json#/$defs/Id"},"row_id":{"type":"string","minLength":1},"action_id":{"$ref":"manifest.schema.json#/$defs/Id"}},"additionalProperties":false};
 
-function validate147(data, {instancePath="", parentData, parentDataProperty, rootData=data, dynamicAnchors={}}={}){
+function validate148(data, {instancePath="", parentData, parentDataProperty, rootData=data, dynamicAnchors={}}={}){
 let vErrors = null;
 let errors = 0;
-const evaluated0 = validate147.evaluated;
+const evaluated0 = validate148.evaluated;
 if(evaluated0.dynamicProps){
 evaluated0.props = undefined;
 }
@@ -3091,10 +3091,10 @@ vErrors.push(err9);
 }
 errors++;
 }
-validate147.errors = vErrors;
+validate148.errors = vErrors;
 return errors === 0;
 }
-validate147.evaluated = {"props":true,"dynamicProps":false,"dynamicItems":false};
+validate148.evaluated = {"props":true,"dynamicProps":false,"dynamicItems":false};
 
 
 function validate20(data, {instancePath="", parentData, parentDataProperty, rootData=data, dynamicAnchors={}}={}){
@@ -3497,8 +3497,8 @@ errors++;
 }
 }
 if(data.hire !== undefined){
-if(!(validate86(data.hire, {instancePath:instancePath+"/hire",parentData:data,parentDataProperty:"hire",rootData,dynamicAnchors}))){
-vErrors = vErrors === null ? validate86.errors : vErrors.concat(validate86.errors);
+if(!(validate87(data.hire, {instancePath:instancePath+"/hire",parentData:data,parentDataProperty:"hire",rootData,dynamicAnchors}))){
+vErrors = vErrors === null ? validate87.errors : vErrors.concat(validate87.errors);
 errors = vErrors.length;
 }
 }
@@ -3593,8 +3593,8 @@ errors++;
 }
 }
 if(data.data !== undefined){
-if(!(validate88(data.data, {instancePath:instancePath+"/data",parentData:data,parentDataProperty:"data",rootData,dynamicAnchors}))){
-vErrors = vErrors === null ? validate88.errors : vErrors.concat(validate88.errors);
+if(!(validate89(data.data, {instancePath:instancePath+"/data",parentData:data,parentDataProperty:"data",rootData,dynamicAnchors}))){
+vErrors = vErrors === null ? validate89.errors : vErrors.concat(validate89.errors);
 errors = vErrors.length;
 }
 }
@@ -3616,8 +3616,8 @@ errors++;
 }
 }
 if(data.hire !== undefined){
-if(!(validate86(data.hire, {instancePath:instancePath+"/hire",parentData:data,parentDataProperty:"hire",rootData,dynamicAnchors}))){
-vErrors = vErrors === null ? validate86.errors : vErrors.concat(validate86.errors);
+if(!(validate87(data.hire, {instancePath:instancePath+"/hire",parentData:data,parentDataProperty:"hire",rootData,dynamicAnchors}))){
+vErrors = vErrors === null ? validate87.errors : vErrors.concat(validate87.errors);
 errors = vErrors.length;
 }
 }
@@ -3712,8 +3712,8 @@ errors++;
 }
 }
 if(data.data !== undefined){
-if(!(validate91(data.data, {instancePath:instancePath+"/data",parentData:data,parentDataProperty:"data",rootData,dynamicAnchors}))){
-vErrors = vErrors === null ? validate91.errors : vErrors.concat(validate91.errors);
+if(!(validate92(data.data, {instancePath:instancePath+"/data",parentData:data,parentDataProperty:"data",rootData,dynamicAnchors}))){
+vErrors = vErrors === null ? validate92.errors : vErrors.concat(validate92.errors);
 errors = vErrors.length;
 }
 }
@@ -3735,8 +3735,8 @@ errors++;
 }
 }
 if(data.hire !== undefined){
-if(!(validate86(data.hire, {instancePath:instancePath+"/hire",parentData:data,parentDataProperty:"hire",rootData,dynamicAnchors}))){
-vErrors = vErrors === null ? validate86.errors : vErrors.concat(validate86.errors);
+if(!(validate87(data.hire, {instancePath:instancePath+"/hire",parentData:data,parentDataProperty:"hire",rootData,dynamicAnchors}))){
+vErrors = vErrors === null ? validate87.errors : vErrors.concat(validate87.errors);
 errors = vErrors.length;
 }
 }
@@ -3831,8 +3831,8 @@ errors++;
 }
 }
 if(data.data !== undefined){
-if(!(validate99(data.data, {instancePath:instancePath+"/data",parentData:data,parentDataProperty:"data",rootData,dynamicAnchors}))){
-vErrors = vErrors === null ? validate99.errors : vErrors.concat(validate99.errors);
+if(!(validate100(data.data, {instancePath:instancePath+"/data",parentData:data,parentDataProperty:"data",rootData,dynamicAnchors}))){
+vErrors = vErrors === null ? validate100.errors : vErrors.concat(validate100.errors);
 errors = vErrors.length;
 }
 }
@@ -3854,8 +3854,8 @@ errors++;
 }
 }
 if(data.hire !== undefined){
-if(!(validate86(data.hire, {instancePath:instancePath+"/hire",parentData:data,parentDataProperty:"hire",rootData,dynamicAnchors}))){
-vErrors = vErrors === null ? validate86.errors : vErrors.concat(validate86.errors);
+if(!(validate87(data.hire, {instancePath:instancePath+"/hire",parentData:data,parentDataProperty:"hire",rootData,dynamicAnchors}))){
+vErrors = vErrors === null ? validate87.errors : vErrors.concat(validate87.errors);
 errors = vErrors.length;
 }
 }
@@ -3950,8 +3950,8 @@ errors++;
 }
 }
 if(data.data !== undefined){
-if(!(validate132(data.data, {instancePath:instancePath+"/data",parentData:data,parentDataProperty:"data",rootData,dynamicAnchors}))){
-vErrors = vErrors === null ? validate132.errors : vErrors.concat(validate132.errors);
+if(!(validate133(data.data, {instancePath:instancePath+"/data",parentData:data,parentDataProperty:"data",rootData,dynamicAnchors}))){
+vErrors = vErrors === null ? validate133.errors : vErrors.concat(validate133.errors);
 errors = vErrors.length;
 }
 }
@@ -3973,8 +3973,8 @@ errors++;
 }
 }
 if(data.hire !== undefined){
-if(!(validate86(data.hire, {instancePath:instancePath+"/hire",parentData:data,parentDataProperty:"hire",rootData,dynamicAnchors}))){
-vErrors = vErrors === null ? validate86.errors : vErrors.concat(validate86.errors);
+if(!(validate87(data.hire, {instancePath:instancePath+"/hire",parentData:data,parentDataProperty:"hire",rootData,dynamicAnchors}))){
+vErrors = vErrors === null ? validate87.errors : vErrors.concat(validate87.errors);
 errors = vErrors.length;
 }
 }
@@ -4069,8 +4069,8 @@ errors++;
 }
 }
 if(data.data !== undefined){
-if(!(validate141(data.data, {instancePath:instancePath+"/data",parentData:data,parentDataProperty:"data",rootData,dynamicAnchors}))){
-vErrors = vErrors === null ? validate141.errors : vErrors.concat(validate141.errors);
+if(!(validate142(data.data, {instancePath:instancePath+"/data",parentData:data,parentDataProperty:"data",rootData,dynamicAnchors}))){
+vErrors = vErrors === null ? validate142.errors : vErrors.concat(validate142.errors);
 errors = vErrors.length;
 }
 }
@@ -4092,8 +4092,8 @@ errors++;
 }
 }
 if(data.hire !== undefined){
-if(!(validate86(data.hire, {instancePath:instancePath+"/hire",parentData:data,parentDataProperty:"hire",rootData,dynamicAnchors}))){
-vErrors = vErrors === null ? validate86.errors : vErrors.concat(validate86.errors);
+if(!(validate87(data.hire, {instancePath:instancePath+"/hire",parentData:data,parentDataProperty:"hire",rootData,dynamicAnchors}))){
+vErrors = vErrors === null ? validate87.errors : vErrors.concat(validate87.errors);
 errors = vErrors.length;
 }
 }
@@ -4188,8 +4188,8 @@ errors++;
 }
 }
 if(data.data !== undefined){
-if(!(validate144(data.data, {instancePath:instancePath+"/data",parentData:data,parentDataProperty:"data",rootData,dynamicAnchors}))){
-vErrors = vErrors === null ? validate144.errors : vErrors.concat(validate144.errors);
+if(!(validate145(data.data, {instancePath:instancePath+"/data",parentData:data,parentDataProperty:"data",rootData,dynamicAnchors}))){
+vErrors = vErrors === null ? validate145.errors : vErrors.concat(validate145.errors);
 errors = vErrors.length;
 }
 }
@@ -4211,8 +4211,8 @@ errors++;
 }
 }
 if(data.hire !== undefined){
-if(!(validate86(data.hire, {instancePath:instancePath+"/hire",parentData:data,parentDataProperty:"hire",rootData,dynamicAnchors}))){
-vErrors = vErrors === null ? validate86.errors : vErrors.concat(validate86.errors);
+if(!(validate87(data.hire, {instancePath:instancePath+"/hire",parentData:data,parentDataProperty:"hire",rootData,dynamicAnchors}))){
+vErrors = vErrors === null ? validate87.errors : vErrors.concat(validate87.errors);
 errors = vErrors.length;
 }
 }
@@ -4307,8 +4307,8 @@ errors++;
 }
 }
 if(data.data !== undefined){
-if(!(validate147(data.data, {instancePath:instancePath+"/data",parentData:data,parentDataProperty:"data",rootData,dynamicAnchors}))){
-vErrors = vErrors === null ? validate147.errors : vErrors.concat(validate147.errors);
+if(!(validate148(data.data, {instancePath:instancePath+"/data",parentData:data,parentDataProperty:"data",rootData,dynamicAnchors}))){
+vErrors = vErrors === null ? validate148.errors : vErrors.concat(validate148.errors);
 errors = vErrors.length;
 }
 }
@@ -4412,12 +4412,12 @@ return errors === 0;
 }
 validate20.evaluated = {"props":true,"dynamicProps":false,"dynamicItems":false};
 
-export const parseHire = validate149;
+export const parseHire = validate150;
 
-function validate149(data, {instancePath="", parentData, parentDataProperty, rootData=data, dynamicAnchors={}}={}){
+function validate150(data, {instancePath="", parentData, parentDataProperty, rootData=data, dynamicAnchors={}}={}){
 let vErrors = null;
 let errors = 0;
-const evaluated0 = validate149.evaluated;
+const evaluated0 = validate150.evaluated;
 if(evaluated0.dynamicProps){
 evaluated0.props = undefined;
 }
@@ -5401,18 +5401,18 @@ vErrors.push(err75);
 }
 errors++;
 }
-validate149.errors = vErrors;
+validate150.errors = vErrors;
 return errors === 0;
 }
-validate149.evaluated = {"props":true,"dynamicProps":false,"dynamicItems":false};
+validate150.evaluated = {"props":true,"dynamicProps":false,"dynamicItems":false};
 
-export const parseHireList = validate150;
+export const parseHireList = validate151;
 const schema210 = {"type":"object","required":["hires","next_cursor"],"properties":{"hires":{"type":"array","items":{"$ref":"#/$defs/Hire"}},"next_cursor":{"type":["string","null"]}},"additionalProperties":false};
 
-function validate150(data, {instancePath="", parentData, parentDataProperty, rootData=data, dynamicAnchors={}}={}){
+function validate151(data, {instancePath="", parentData, parentDataProperty, rootData=data, dynamicAnchors={}}={}){
 let vErrors = null;
 let errors = 0;
-const evaluated0 = validate150.evaluated;
+const evaluated0 = validate151.evaluated;
 if(evaluated0.dynamicProps){
 evaluated0.props = undefined;
 }
@@ -5450,8 +5450,8 @@ let data0 = data.hires;
 if(Array.isArray(data0)){
 const len0 = data0.length;
 for(let i0=0; i0<len0; i0++){
-if(!(validate149(data0[i0], {instancePath:instancePath+"/hires/" + i0,parentData:data0,parentDataProperty:i0,rootData,dynamicAnchors}))){
-vErrors = vErrors === null ? validate149.errors : vErrors.concat(validate149.errors);
+if(!(validate150(data0[i0], {instancePath:instancePath+"/hires/" + i0,parentData:data0,parentDataProperty:i0,rootData,dynamicAnchors}))){
+vErrors = vErrors === null ? validate150.errors : vErrors.concat(validate150.errors);
 errors = vErrors.length;
 }
 }
@@ -5491,17 +5491,17 @@ vErrors.push(err4);
 }
 errors++;
 }
-validate150.errors = vErrors;
+validate151.errors = vErrors;
 return errors === 0;
 }
-validate150.evaluated = {"props":true,"dynamicProps":false,"dynamicItems":false};
+validate151.evaluated = {"props":true,"dynamicProps":false,"dynamicItems":false};
 
-export const parseHireToken = validate152;
+export const parseHireToken = validate153;
 
-function validate152(data, {instancePath="", parentData, parentDataProperty, rootData=data, dynamicAnchors={}}={}){
+function validate153(data, {instancePath="", parentData, parentDataProperty, rootData=data, dynamicAnchors={}}={}){
 let vErrors = null;
 let errors = 0;
-const evaluated0 = validate152.evaluated;
+const evaluated0 = validate153.evaluated;
 if(evaluated0.dynamicProps){
 evaluated0.props = undefined;
 }
@@ -5595,21 +5595,21 @@ vErrors.push(err6);
 }
 errors++;
 }
-validate152.errors = vErrors;
+validate153.errors = vErrors;
 return errors === 0;
 }
-validate152.evaluated = {"props":true,"dynamicProps":false,"dynamicItems":false};
+validate153.evaluated = {"props":true,"dynamicProps":false,"dynamicItems":false};
 
-export const parseActionResponse = validate153;
+export const parseActionResponse = validate154;
 const schema212 = {"type":"object","required":["action_id","decision","reason","expires_at"],"properties":{"action_id":{"$comment":"An ActionId, or null when nothing was recorded: see oneOf.","type":["string","null"]},"decision":{"enum":["run","ask","deny"]},"reason":{"$comment":"The values allowed depend on decision: see oneOf.","type":"string"},"expires_at":{"$comment":"Set only for ask: see oneOf.","type":["string","null"]}},"additionalProperties":false,"discriminator":{"propertyName":"decision"},"oneOf":[{"properties":{"decision":{"const":"run"},"reason":{"$ref":"#/$defs/RunReason"},"action_id":{"$ref":"#/$defs/ActionId"},"expires_at":{"type":"null"}}},{"properties":{"decision":{"const":"ask"},"reason":{"$ref":"#/$defs/AskReason"},"action_id":{"$ref":"#/$defs/ActionId"},"expires_at":{"type":"string","format":"date-time"}}},{"$comment":"action_id is null exactly when nothing was recorded. A reason this version does not know (parse* only) may come with either.","properties":{"decision":{"const":"deny"},"reason":{"$ref":"#/$defs/DenyReason"},"expires_at":{"type":"null"}},"allOf":[{"if":{"properties":{"reason":{"enum":["unknown_action","invalid_params"]}}},"then":{"properties":{"action_id":{"type":"null"}}}},{"if":{"properties":{"reason":{"enum":["hire_paused","hire_ended","connection_missing"]}}},"then":{"properties":{"action_id":{"$ref":"#/$defs/ActionId"}}}}]}]};
 const schema213 = {"type":"string","minLength":1};
 const schema215 = {"type":"string","minLength":1};
 const schema218 = {"type":"string","minLength":1};
 
-function validate153(data, {instancePath="", parentData, parentDataProperty, rootData=data, dynamicAnchors={}}={}){
+function validate154(data, {instancePath="", parentData, parentDataProperty, rootData=data, dynamicAnchors={}}={}){
 let vErrors = null;
 let errors = 0;
-const evaluated0 = validate153.evaluated;
+const evaluated0 = validate154.evaluated;
 if(evaluated0.dynamicProps){
 evaluated0.props = undefined;
 }
@@ -6128,18 +6128,18 @@ vErrors.push(err34);
 }
 errors++;
 }
-validate153.errors = vErrors;
+validate154.errors = vErrors;
 return errors === 0;
 }
-validate153.evaluated = {"props":true,"dynamicProps":false,"dynamicItems":false};
+validate154.evaluated = {"props":true,"dynamicProps":false,"dynamicItems":false};
 
-export const parseActionResultAccepted = validate154;
+export const parseActionResultAccepted = validate155;
 const schema219 = {"description":"The answer to POST /actions/{action_id}/result.","type":"object","required":["ok"],"properties":{"ok":{"const":true}},"additionalProperties":false};
 
-function validate154(data, {instancePath="", parentData, parentDataProperty, rootData=data, dynamicAnchors={}}={}){
+function validate155(data, {instancePath="", parentData, parentDataProperty, rootData=data, dynamicAnchors={}}={}){
 let vErrors = null;
 let errors = 0;
-const evaluated0 = validate154.evaluated;
+const evaluated0 = validate155.evaluated;
 if(evaluated0.dynamicProps){
 evaluated0.props = undefined;
 }
@@ -6186,18 +6186,18 @@ vErrors.push(err2);
 }
 errors++;
 }
-validate154.errors = vErrors;
+validate155.errors = vErrors;
 return errors === 0;
 }
-validate154.evaluated = {"props":true,"dynamicProps":false,"dynamicItems":false};
+validate155.evaluated = {"props":true,"dynamicProps":false,"dynamicItems":false};
 
-export const parseEventsAccepted = validate155;
+export const parseEventsAccepted = validate156;
 const schema220 = {"description":"The answer to POST /hires/{hire_id}/events.","type":"object","required":["accepted"],"properties":{"accepted":{"type":"integer","minimum":0}},"additionalProperties":false};
 
-function validate155(data, {instancePath="", parentData, parentDataProperty, rootData=data, dynamicAnchors={}}={}){
+function validate156(data, {instancePath="", parentData, parentDataProperty, rootData=data, dynamicAnchors={}}={}){
 let vErrors = null;
 let errors = 0;
-const evaluated0 = validate155.evaluated;
+const evaluated0 = validate156.evaluated;
 if(evaluated0.dynamicProps){
 evaluated0.props = undefined;
 }
@@ -6256,18 +6256,18 @@ vErrors.push(err3);
 }
 errors++;
 }
-validate155.errors = vErrors;
+validate156.errors = vErrors;
 return errors === 0;
 }
-validate155.evaluated = {"props":true,"dynamicProps":false,"dynamicItems":false};
+validate156.evaluated = {"props":true,"dynamicProps":false,"dynamicItems":false};
 
-export const parseFileUploaded = validate156;
+export const parseFileUploaded = validate157;
 const schema221 = {"type":"object","required":["file_id"],"properties":{"file_id":{"$ref":"events.schema.json#/$defs/FileId"}},"additionalProperties":false};
 
-function validate156(data, {instancePath="", parentData, parentDataProperty, rootData=data, dynamicAnchors={}}={}){
+function validate157(data, {instancePath="", parentData, parentDataProperty, rootData=data, dynamicAnchors={}}={}){
 let vErrors = null;
 let errors = 0;
-const evaluated0 = validate156.evaluated;
+const evaluated0 = validate157.evaluated;
 if(evaluated0.dynamicProps){
 evaluated0.props = undefined;
 }
@@ -6326,19 +6326,19 @@ vErrors.push(err3);
 }
 errors++;
 }
-validate156.errors = vErrors;
+validate157.errors = vErrors;
 return errors === 0;
 }
-validate156.evaluated = {"props":true,"dynamicProps":false,"dynamicItems":false};
+validate157.evaluated = {"props":true,"dynamicProps":false,"dynamicItems":false};
 
-export const parseMe = validate157;
+export const parseMe = validate158;
 const schema223 = {"type":"object","required":["id","versions","service_url"],"properties":{"id":{"$ref":"manifest.schema.json#/$defs/BotId"},"versions":{"type":"array","items":{"type":"object","required":["version","state"],"properties":{"version":{"$ref":"manifest.schema.json#/$defs/Version"},"state":{"$ref":"#/$defs/VersionState"}},"additionalProperties":false}},"service_url":{"$ref":"manifest.schema.json#/$defs/Url"}},"additionalProperties":false};
 const schema226 = {"type":"string","minLength":1};
 
-function validate157(data, {instancePath="", parentData, parentDataProperty, rootData=data, dynamicAnchors={}}={}){
+function validate158(data, {instancePath="", parentData, parentDataProperty, rootData=data, dynamicAnchors={}}={}){
 let vErrors = null;
 let errors = 0;
-const evaluated0 = validate157.evaluated;
+const evaluated0 = validate158.evaluated;
 if(evaluated0.dynamicProps){
 evaluated0.props = undefined;
 }
@@ -6558,20 +6558,20 @@ vErrors.push(err16);
 }
 errors++;
 }
-validate157.errors = vErrors;
+validate158.errors = vErrors;
 return errors === 0;
 }
-validate157.evaluated = {"props":true,"dynamicProps":false,"dynamicItems":false};
+validate158.evaluated = {"props":true,"dynamicProps":false,"dynamicItems":false};
 
-export const parseErrorBody = validate158;
+export const parseErrorBody = validate159;
 const schema228 = {"type":"object","required":["error"],"properties":{"error":{"type":"string","pattern":"^[a-z][a-z0-9_]{0,63}$"},"message":{"type":"string"},"at":{"type":"string","pattern":"^(/([^~/]|~[01])*)*$"}},"additionalProperties":false};
 const pattern55 = new RegExp("^[a-z][a-z0-9_]{0,63}$", "u");
 const pattern102 = new RegExp("^(/([^~/]|~[01])*)*$", "u");
 
-function validate158(data, {instancePath="", parentData, parentDataProperty, rootData=data, dynamicAnchors={}}={}){
+function validate159(data, {instancePath="", parentData, parentDataProperty, rootData=data, dynamicAnchors={}}={}){
 let vErrors = null;
 let errors = 0;
-const evaluated0 = validate158.evaluated;
+const evaluated0 = validate159.evaluated;
 if(evaluated0.dynamicProps){
 evaluated0.props = undefined;
 }
@@ -6668,22 +6668,22 @@ vErrors.push(err6);
 }
 errors++;
 }
-validate158.errors = vErrors;
+validate159.errors = vErrors;
 return errors === 0;
 }
-validate158.evaluated = {"props":true,"dynamicProps":false,"dynamicItems":false};
+validate159.evaluated = {"props":true,"dynamicProps":false,"dynamicItems":false};
 
-export const parseJwks = validate159;
+export const parseJwks = validate160;
 const schema229 = {"description":"GET <kolta>/.well-known/jwks.json","type":"object","required":["keys"],"properties":{"keys":{"type":"array","items":{"$ref":"#/$defs/PublicJwk"}}},"additionalProperties":false};
 const schema230 = {"description":"Section 4, Keys: an ML-DSA-65 public key","type":"object","required":["kty","alg","pub","kid"],"properties":{"kty":{"const":"AKP"},"alg":{"const":"ML-DSA-65"},"pub":{"description":"The 1952-byte public key","type":"string","pattern":"^[A-Za-z0-9_-]{2603}$"},"kid":{"$ref":"#/$defs/Kid"}},"additionalProperties":false};
 const schema231 = {"description":"1 to 128 visible ASCII characters, the grammar of the Kolta-Key-Id header","type":"string","pattern":"^[\\x21-\\x7e]{1,128}$"};
 const pattern103 = new RegExp("^[A-Za-z0-9_-]{2603}$", "u");
 const pattern104 = new RegExp("^[\\x21-\\x7e]{1,128}$", "u");
 
-function validate160(data, {instancePath="", parentData, parentDataProperty, rootData=data, dynamicAnchors={}}={}){
+function validate161(data, {instancePath="", parentData, parentDataProperty, rootData=data, dynamicAnchors={}}={}){
 let vErrors = null;
 let errors = 0;
-const evaluated0 = validate160.evaluated;
+const evaluated0 = validate161.evaluated;
 if(evaluated0.dynamicProps){
 evaluated0.props = undefined;
 }
@@ -6823,16 +6823,16 @@ vErrors.push(err10);
 }
 errors++;
 }
-validate160.errors = vErrors;
+validate161.errors = vErrors;
 return errors === 0;
 }
-validate160.evaluated = {"props":true,"dynamicProps":false,"dynamicItems":false};
+validate161.evaluated = {"props":true,"dynamicProps":false,"dynamicItems":false};
 
 
-function validate159(data, {instancePath="", parentData, parentDataProperty, rootData=data, dynamicAnchors={}}={}){
+function validate160(data, {instancePath="", parentData, parentDataProperty, rootData=data, dynamicAnchors={}}={}){
 let vErrors = null;
 let errors = 0;
-const evaluated0 = validate159.evaluated;
+const evaluated0 = validate160.evaluated;
 if(evaluated0.dynamicProps){
 evaluated0.props = undefined;
 }
@@ -6860,8 +6860,8 @@ let data0 = data.keys;
 if(Array.isArray(data0)){
 const len0 = data0.length;
 for(let i0=0; i0<len0; i0++){
-if(!(validate160(data0[i0], {instancePath:instancePath+"/keys/" + i0,parentData:data0,parentDataProperty:i0,rootData,dynamicAnchors}))){
-vErrors = vErrors === null ? validate160.errors : vErrors.concat(validate160.errors);
+if(!(validate161(data0[i0], {instancePath:instancePath+"/keys/" + i0,parentData:data0,parentDataProperty:i0,rootData,dynamicAnchors}))){
+vErrors = vErrors === null ? validate161.errors : vErrors.concat(validate161.errors);
 errors = vErrors.length;
 }
 }
@@ -6888,21 +6888,21 @@ vErrors.push(err2);
 }
 errors++;
 }
-validate159.errors = vErrors;
+validate160.errors = vErrors;
 return errors === 0;
 }
-validate159.evaluated = {"props":true,"dynamicProps":false,"dynamicItems":false};
+validate160.evaluated = {"props":true,"dynamicProps":false,"dynamicItems":false};
 
-export const parseGatewayCallAnswer = validate162;
+export const parseGatewayCallAnswer = validate163;
 const schema232 = {"$comment":"The answer to POST <gateway>/v1/call (section 9), by status: 200 done, 502 failed, 202 pending_approval, 403 denied. A 409 (connection_missing, connection_expired) is an ErrorBody.","type":"object","discriminator":{"propertyName":"status"},"oneOf":[{"$ref":"#/$defs/GatewayDone"},{"$ref":"#/$defs/GatewayFailed"},{"$ref":"#/$defs/GatewayPendingApproval"},{"$ref":"#/$defs/GatewayDenied"}]};
 const schema237 = {"type":"object","required":["status","result"],"properties":{"status":{"const":"done"},"result":{"$comment":"The MCP tool result as the connector gave it: any JSON."}},"additionalProperties":false};
 const schema238 = {"type":"object","required":["status","error","outcome"],"properties":{"status":{"const":"failed"},"error":{"type":"string"},"outcome":{"$comment":"Whether the call may have reached the service.","enum":["not_sent","sent","unknown"]},"detail":{"$comment":"The gateway's own words on an upstream failure (method, HTTP status, JSON-RPC code), never the upstream's text.","type":"string"},"result":{"$comment":"error tool_error: the MCP tool result, with the tool's own explanation (isError true). Any JSON."}},"additionalProperties":false};
 const schema233 = {"type":"object","required":["status","action_id"],"properties":{"status":{"const":"pending_approval"},"action_id":{"$ref":"#/$defs/ActionId"}},"additionalProperties":false};
 
-function validate163(data, {instancePath="", parentData, parentDataProperty, rootData=data, dynamicAnchors={}}={}){
+function validate164(data, {instancePath="", parentData, parentDataProperty, rootData=data, dynamicAnchors={}}={}){
 let vErrors = null;
 let errors = 0;
-const evaluated0 = validate163.evaluated;
+const evaluated0 = validate164.evaluated;
 if(evaluated0.dynamicProps){
 evaluated0.props = undefined;
 }
@@ -6984,17 +6984,17 @@ vErrors.push(err5);
 }
 errors++;
 }
-validate163.errors = vErrors;
+validate164.errors = vErrors;
 return errors === 0;
 }
-validate163.evaluated = {"props":true,"dynamicProps":false,"dynamicItems":false};
+validate164.evaluated = {"props":true,"dynamicProps":false,"dynamicItems":false};
 
 const schema235 = {"type":"object","required":["status","reason"],"properties":{"status":{"const":"denied"},"reason":{"$ref":"#/$defs/DenyReason"}},"additionalProperties":false};
 
-function validate164(data, {instancePath="", parentData, parentDataProperty, rootData=data, dynamicAnchors={}}={}){
+function validate165(data, {instancePath="", parentData, parentDataProperty, rootData=data, dynamicAnchors={}}={}){
 let vErrors = null;
 let errors = 0;
-const evaluated0 = validate164.evaluated;
+const evaluated0 = validate165.evaluated;
 if(evaluated0.dynamicProps){
 evaluated0.props = undefined;
 }
@@ -7076,16 +7076,16 @@ vErrors.push(err5);
 }
 errors++;
 }
-validate164.errors = vErrors;
+validate165.errors = vErrors;
 return errors === 0;
 }
-validate164.evaluated = {"props":true,"dynamicProps":false,"dynamicItems":false};
+validate165.evaluated = {"props":true,"dynamicProps":false,"dynamicItems":false};
 
 
-function validate162(data, {instancePath="", parentData, parentDataProperty, rootData=data, dynamicAnchors={}}={}){
+function validate163(data, {instancePath="", parentData, parentDataProperty, rootData=data, dynamicAnchors={}}={}){
 let vErrors = null;
 let errors = 0;
-const evaluated0 = validate162.evaluated;
+const evaluated0 = validate163.evaluated;
 if(evaluated0.dynamicProps){
 evaluated0.props = undefined;
 }
@@ -7253,8 +7253,8 @@ props0 = true;
 }
 }
 else if(tag0 === "pending_approval"){
-if(!(validate163(data, {instancePath,parentData,parentDataProperty,rootData,dynamicAnchors}))){
-vErrors = vErrors === null ? validate163.errors : vErrors.concat(validate163.errors);
+if(!(validate164(data, {instancePath,parentData,parentDataProperty,rootData,dynamicAnchors}))){
+vErrors = vErrors === null ? validate164.errors : vErrors.concat(validate164.errors);
 errors = vErrors.length;
 }
 if(props0 !== true){
@@ -7262,8 +7262,8 @@ props0 = true;
 }
 }
 else if(tag0 === "denied"){
-if(!(validate164(data, {instancePath,parentData,parentDataProperty,rootData,dynamicAnchors}))){
-vErrors = vErrors === null ? validate164.errors : vErrors.concat(validate164.errors);
+if(!(validate165(data, {instancePath,parentData,parentDataProperty,rootData,dynamicAnchors}))){
+vErrors = vErrors === null ? validate165.errors : vErrors.concat(validate165.errors);
 errors = vErrors.length;
 }
 if(props0 !== true){
@@ -7302,9 +7302,9 @@ vErrors.push(err14);
 }
 errors++;
 }
-validate162.errors = vErrors;
+validate163.errors = vErrors;
 evaluated0.props = props0;
 return errors === 0;
 }
-validate162.evaluated = {"dynamicProps":true,"dynamicItems":false};
+validate163.evaluated = {"dynamicProps":true,"dynamicItems":false};
 

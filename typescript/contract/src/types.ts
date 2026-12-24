@@ -115,6 +115,11 @@ export interface Param {
   editable?: boolean;
   /** Absent from a request: invalid_params. */
   required?: boolean;
+  /**
+   * The values the owner picks from when editing: one for a text, several for a list; no other type has them.
+   * The card shows a value by its label. A value the bot sends need not be one of them. 1 to 200.
+   */
+  options?: Option[];
 }
 
 export interface ActionLimit {
